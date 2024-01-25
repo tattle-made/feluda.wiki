@@ -18,6 +18,6 @@ git clone https://github.com/tattle-made/feluda.git
 ```
 
 ## Step 2 - Basic Setup
-- Set environment variables by replacing the credentials in `/src/api/.env-template` with your credentials. Rename the file to `development.env`. (For production, update the RabbitMQ and Elasticsearch host and credentials in the `.env` files).
+- Set environment variables by replacing the credentials in `/src/api/.env-template` with your credentials. Rename the file to `development.env`.
 
 
