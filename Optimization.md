@@ -1,0 +1,44 @@
+# Dockerization
+
+The Dockerfiles in `src/api-server` and `src/indexer` implement multistage builds to reduce image size (from approximately 5 gb each to 1.6 gb each). Since both the server and indexer have the same dependencies, it could be useful to push the first stage of their Docker builds to Dockerhub as a separate image, and then pull that image in the Dockerfiles.
+
+Building the first stage and pushing it to a Dockerhub repository -
+
+```
+cd src/api-server
+docker build --target builder -t username/repository:tag .
+docker push -t username/repository:tag
+```
+
+And then replacing the following code in both the Dockerfiles -
+
+```
+FROM python:3.7-slim as builder
+
+RUN apt-get update \
+    && apt-get -y upgrade \
+    && apt-get install -y \
+        --no-install-recommends gcc build-essential \
+        --no-install-recommends libgl1-mesa-glx libglib2.0-0 \
+        # Vim is only for debugging in dev mode. Uncomment in production
+        vim \
+    && apt-get purge -y --auto-remove \
+        gcc build-essential \
+        libgl1-mesa-glx libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --upgrade pip
+
+COPY requirements.txt /app/requirements.txt
+WORKDIR /app
+RUN pip install --user -r requirements.txt
+```
+
+with -
+
+```
+FROM username/repository:tag AS builder
+```
+
+Note that this builder image would need to be rebuilt if there is any change in the dependencies.
+
