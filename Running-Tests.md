@@ -26,4 +26,9 @@ python -m unittest test_image_vec_rep_resnet.py
 ```
 
 ### Video Vector Resnet
-
+* The tests checks if the vector dimensions of a video are being extracted properly. 
+* Navigate to the `operators` folder at `src/api/core/operators`.
+* The test is named as - `test_vid_vec_rep_resnet.py`.
+```sh
+python -m unittest test_vid_vec_rep_resnet.py
+```
