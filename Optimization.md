@@ -1,6 +1,7 @@
 # Memory Profiling
 Feluda uses [memray](https://github.com/bloomberg/memray) for memory profiling. To profile a specific operator, install feluda core `requirements.txt` and then
 ```
+# for a specific operator
 $ python3 -m memray run -o vid_vec_rep_resnet.bin vid_vec_rep_resnet.py
 # Analyze using flamegraph
 $ python3 -m memray flamegraph vid_vec_rep_resnet.bin
