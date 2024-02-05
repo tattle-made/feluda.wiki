@@ -7,6 +7,14 @@ $ python3 -m memray run -o vid_vec_rep_resnet.bin vid_vec_rep_resnet.py
 $ python3 -m memray flamegraph vid_vec_rep_resnet.bin
 ```
 
+# CPU Profiling
+Feluda uses [pyinstrument](https://github.com/joerick/pyinstrument) for cpu profiling. See known issues with docker code. To profile a specific operator, install feluda core `requirements.txt` and then
+```
+# for a specific operator
+$ pyinstrument -r speedscope -o speedscope_vid_vec_rep_resnet.json vid_vec_rep_resnet.py
+# load the json file here to view flamegraph - https://www.speedscope.app/
+```
+
 
 # Dockerization
 
