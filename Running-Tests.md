@@ -1,4 +1,4 @@
-Tests are an essential part of Feluda as they make sure all the functions like `index`, `search`, `health` etc are working properly or not. 
+Tests are an essential part of Feluda as they make sure all the functions like `index`, `search`, `health` etc are working properly.
 
 ## Test - Index API as client
 * This test will make sure if multi-modal data like text, image and video is `indexed` in `elasticsearch`
