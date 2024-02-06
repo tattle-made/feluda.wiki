@@ -39,7 +39,7 @@ if __name__ == "__main__":
 ```
 The output will be the results of the profiled code. We can also save the output in a `txt` file like this
 ```sh
-python file.py > output.txt
+python vid_vec_rep_resnet.py > output.txt
 ```
 
 # Dockerization
