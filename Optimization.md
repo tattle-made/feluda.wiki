@@ -15,6 +15,32 @@ $ pyinstrument -r speedscope -o speedscope_vid_vec_rep_resnet.json vid_vec_rep_r
 # load the json file here to view flamegraph - https://www.speedscope.app/
 ```
 
+### cProfile
+To profile code using `cProfile`. Make the following changes in the code. 
+In the `video vec` operator, add a `if __name__ == "__main__":` block.
+```python
+# import required libraries
+import cProfile
+import pstats
+from io import StringIO
+
+# if block at the end of the operator
+if __name__ == "__main__":
+    file_path = {"path": r"/path/to/video/file"}
+    initialize(param=None)
+    profiler = cProfile.Profile()
+    profiler.enable()
+    run(file_path)
+    profiler.disable()
+    result_stream = StringIO()
+    stats = pstats.Stats(profiler, stream=result_stream).sort_stats('cumulative')
+    stats.print_stats()
+    print(result_stream.getvalue())
+```
+The output will be the results of the profiled code. We can also save the output in a `txt` file like this
+```sh
+python file.py > output.txt
+```
 
 # Dockerization
 
