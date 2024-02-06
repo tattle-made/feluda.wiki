@@ -42,6 +42,17 @@ The output will be the results of the profiled code. We can also save the output
 python vid_vec_rep_resnet.py > output.txt
 ```
 
+### Time
+to find how long the `run` function takes, we can try a simple approach as well. 
+```python
+import time
+
+start_time = time.time()
+run(file_path)
+end_time = time.time()
+duration = end_time - start_time
+```
+
 # Dockerization
 
 The Dockerfiles in `src/api-server` and `src/indexer` implement multistage builds to reduce image size (from approximately 5 gb each to 1.6 gb each). Since both the server and indexer have the same dependencies, it could be useful to push the first stage of their Docker builds to Dockerhub as a separate image, and then pull that image in the Dockerfiles.
