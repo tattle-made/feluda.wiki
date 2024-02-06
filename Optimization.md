@@ -15,7 +15,7 @@ $ pyinstrument -r speedscope -o speedscope_vid_vec_rep_resnet.json vid_vec_rep_r
 # load the json file here to view flamegraph - https://www.speedscope.app/
 ```
 
-### cProfile
+## cProfile
 To profile code using `cProfile`. Make the following changes in the code. 
 In the `video vec` operator, add a `if __name__ == "__main__":` block.
 ```python
@@ -42,7 +42,7 @@ The output will be the results of the profiled code. We can also save the output
 python vid_vec_rep_resnet.py > output.txt
 ```
 
-### Time
+## Time
 to find how long the `run` function takes, we can try a simple approach as well. 
 ```python
 import time
