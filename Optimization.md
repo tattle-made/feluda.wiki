@@ -118,13 +118,6 @@ $ docker run --rm --privileged linuxkit/binfmt:68604c81876812ca1c9e2d9f098c28f46
 
 # To verify the qemu handlers are registered properly, run the following and make sure the first line of the output is “enabled”.  Note that the handler registration doesn’t survive a reboot, but could be added to the system start-up scripts.
 $ cat /proc/sys/fs/binfmt_misc/qemu-aarch64
-
-# Optional tests
-# This registers the new QEMU binaries in the host kernel. Test all different architectures
-$ docker run --rm arm64v8/alpine uname -a
-$ docker run --rm arm32v7/alpine uname -a
-$ docker run --rm ppc64le/alpine uname -a
-$ docker run --rm s390x/alpine uname -a
 ```
 4. Optimized PyTorch on AWS Graviton (arm64)
 - https://www.youtube.com/watch?v=c1Rl-vCmnT0
@@ -172,4 +165,14 @@ $ sudo docker buildx build --platform linux/arm64 -t image-operator -f Dockerfil
 $ sudo docker inspect image-operator | grep 'Architecture'
 # sample output
   "Architecture": "arm64",
+```
+6. Running multi-arch docker images on `x86_64`
+- https://stackoverflow.com/questions/68675532/how-to-run-arm64-docker-images-on-amd64-host-platform
+	- https://github.com/multiarch/qemu-user-static
+	- https://www.reddit.com/r/docker/comments/c75uhq/how_to_run_arm64_containers_from_amd64_hosts_and/
+- Install `qemu-user-static` from package manager
+```
+$ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+$ sudo docker run --rm image-operator uname -m
+$ sudo docker run -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static -it image-operator
 ```
