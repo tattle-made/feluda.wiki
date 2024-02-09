@@ -129,14 +129,34 @@ $ docker run --rm s390x/alpine uname -a
 4. Optimized PyTorch on AWS Graviton (arm64)
 - https://www.youtube.com/watch?v=c1Rl-vCmnT0
 See ~@14:40 for AWS Graviton optimization
+- https://pytorch.org/blog/optimized-pytorch-w-graviton/
+- https://aws.amazon.com/blogs/machine-learning/optimized-pytorch-2-0-inference-with-aws-graviton-processors/
+- https://github.com/aws/aws-graviton-getting-started/blob/main/machinelearning/pytorch.md
 - In Dockerfile
   - Ensure that the Docker base OS is compatible with AWS Graviton
     - https://github.com/aws/aws-graviton-getting-started/blob/main/os.md
   - OPTIONAL - remove hash value for base image - still picked up correct arch using docker buildx
   - turn on AWS Graviton optimization
   ```
-  export DNNL_DEFAULT_FPMATH_MODE=BF16
+  # Graviton3(E) (e.g. c7g, c7gn and Hpc7g instances) supports BF16 format for ML acceleration. This can be enabled in oneDNN by setting the below environment variable
+  grep -q bf16 /proc/cpuinfo && export DNNL_DEFAULT_FPMATH_MODE=BF16
+  
+  # Enable primitive caching to avoid the redundant primitive allocation
+  # latency overhead. Please note this caching feature increases the
+  # memory footprint. Tune this cache capacity to a lower value to
+  # reduce the additional memory requirement.
   export LRU_CACHE_CAPACITY=1024
+  
+  # Enable Transparent huge page allocations from PyTorch C10 allocator
+  export THP_MEM_ALLOC_ENABLE=1
+  
+  # Make sure the openmp threads are distributed across all the processes for multi process applications to avoid over subscription for the vcpus. For example if there is a single application process, then num_processes should be set to '1' so that all the vcpus are assigned to it with one-to-one mapping to omp threads
+  
+  num_vcpus=$(getconf _NPROCESSORS_ONLN)
+  num_processes=<number of processes>
+  export OMP_NUM_THREADS=$((1 > ($num_vcpus/$num_processes) ? 1 : ($num_vcpus/$num_processes)))
+  export OMP_PROC_BIND=false
+  export OMP_PLACES=cores
   ```
 - In `requirements.txt`
   - Use/Replace find links to - https://download.pytorch.org/whl/cpu
