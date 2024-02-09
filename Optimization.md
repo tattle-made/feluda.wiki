@@ -161,6 +161,8 @@ See ~@14:40 for AWS Graviton optimization
 - In `requirements.txt`
   - Use/Replace find links to - https://download.pytorch.org/whl/cpu
   - Remove `torch` version - TODO - try pinned versioning again with above find link
+
+  This is required since using `pip-compile` with above settings still downloads GPU version
 5. Build
 ```
 # Build
