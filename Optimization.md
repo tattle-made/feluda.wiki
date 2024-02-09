@@ -97,3 +97,55 @@ FROM username/repository:tag AS builder
 
 Note that this builder image would need to be rebuilt if there is any change in the dependencies.
 
+
+# Docker multi-arch builds
+- https://www.docker.com/blog/getting-started-with-docker-for-arm-on-linux/
+1. Install `docker`
+2. Install `docker-buildx` from your package manager
+3. On every reboot - Register Arm executables to run on x64 machines
+The official `binfmt` project is now part of `linuxkit`
+
+OLD - https://github.com/docker/binfmt
+  - https://hub.docker.com/r/docker/binfmt/tags
+
+CURRENT - use the latest version from this docker repo
+  - https://hub.docker.com/r/linuxkit/binfmt
+  - https://github.com/linuxkit/linuxkit/tree/master/pkg/binfmt
+  - https://www.docker.com/blog/introducing-linuxkit-container-os-toolkit/
+```
+# Register Arm executables to run on x64 machines
+$ docker run --rm --privileged linuxkit/binfmt:68604c81876812ca1c9e2d9f098c28f463713e61-amd64
+
+# To verify the qemu handlers are registered properly, run the following and make sure the first line of the output is “enabled”.  Note that the handler registration doesn’t survive a reboot, but could be added to the system start-up scripts.
+$ cat /proc/sys/fs/binfmt_misc/qemu-aarch64
+
+# Optional tests
+# This registers the new QEMU binaries in the host kernel. Test all different architectures
+$ docker run --rm arm64v8/alpine uname -a
+$ docker run --rm arm32v7/alpine uname -a
+$ docker run --rm ppc64le/alpine uname -a
+$ docker run --rm s390x/alpine uname -a
+```
+4. Optimized PyTorch on Graviton (arm64)
+- https://www.youtube.com/watch?v=c1Rl-vCmnT0
+See ~@14:40 for Graviton optimization
+- In Dockerfile
+  - OPTIONAL - remove hash value for base image - still picked up correct arch using docker buildx
+  - turn on AWS Graviton optimization
+  ```
+  export DNNL_DEFAULT_FPMATH_MODE=BF16
+  export LRU_CACHE_CAPACITY=1024
+  ```
+- In `requirements.txt`
+  - Use/Replace find links to - https://download.pytorch.org/whl/cpu
+  - Remove `torch` version - TODO - try pinned versioning again with above find link
+5. Build
+```
+# Build
+$ sudo docker buildx build --platform linux/arm64 -t image-operator -f Dockerfile.image_vec_rep_resnet .
+
+# Verify
+$ sudo docker inspect image-operator | grep 'Architecture'
+# sample output
+  "Architecture": "arm64",
+```
