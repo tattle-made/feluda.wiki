@@ -126,10 +126,12 @@ $ docker run --rm arm32v7/alpine uname -a
 $ docker run --rm ppc64le/alpine uname -a
 $ docker run --rm s390x/alpine uname -a
 ```
-4. Optimized PyTorch on Graviton (arm64)
+4. Optimized PyTorch on AWS Graviton (arm64)
 - https://www.youtube.com/watch?v=c1Rl-vCmnT0
-See ~@14:40 for Graviton optimization
+See ~@14:40 for AWS Graviton optimization
 - In Dockerfile
+  - Ensure that the Docker base OS is compatible with AWS Graviton
+    - https://github.com/aws/aws-graviton-getting-started/blob/main/os.md
   - OPTIONAL - remove hash value for base image - still picked up correct arch using docker buildx
   - turn on AWS Graviton optimization
   ```
