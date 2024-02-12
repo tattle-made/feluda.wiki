@@ -165,6 +165,9 @@ $ sudo docker buildx build --platform linux/arm64 -t image-operator -f Dockerfil
 $ sudo docker inspect image-operator | grep 'Architecture'
 # sample output
   "Architecture": "arm64",
+
+# Verify env vars have been set
+$ sudo docker inspect image-operator --format "{{.Config.Env}}"
 ```
 6. Running multi-arch docker images on `x86_64`
 - https://stackoverflow.com/questions/68675532/how-to-run-arm64-docker-images-on-amd64-host-platform
