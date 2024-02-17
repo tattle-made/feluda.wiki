@@ -26,7 +26,7 @@ python -m unittest tests.test_es_vec.py
 * Navigate to the `operators` folder at `src/api/core/operators`.
 * The test is named as - `test_image_vec_rep_resnet.py`.
 ```sh
-python -m unittest test_image_vec_rep_resnet.py
+python -m unittest test_image_vec_rep_resnet
 ```
 
 ### Video Vector Resnet
