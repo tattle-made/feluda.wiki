@@ -1,19 +1,23 @@
 Tests are an essential part of Feluda as they make sure all the functions like `index`, `search`, `health` etc are working properly.
 
-## Test - Index API as client
+## Test
+### 1) Index API as client
 * This test will make sure if multi-modal data like text, image and video is `indexed` in `elasticsearch`
-* Navigate to the `tests` folder at `src/api/tests`.
-* The test is named as - `test_index_api_as_client.py`.
+* Navigate to the `tests` folder at `src/api/tests`. The test is named as - `test_index_api_as_client.py`.
 ```sh
 python -m unittest test_index_api_as_client.py
 ```
-
-## Test - Search API as client
+### 2) Search API as client
 * This test will make sure if indexed data can be `searched` in `elasticsearch`
-* Navigate to the `tests` folder at `src/api/tests`.
-* The test is named as - `test_search_api_as_client.py`.
+* Navigate to the `tests` folder at `src/api/tests`. The test is named as - `test_search_api_as_client.py`.
 ```sh
 python -m unittest test_search_api_as_client.py
+```
+### 3) ES Vec Test
+* This test will make sure data is being indexed and stored in `elasticsearch`
+* Make sure you are in the `src/api` folder or if you are running from docker, you should be in the `/app` folder
+```sh
+python -m unittest tests.test_es_vec.py
 ```
 
 ## Test Operators
