@@ -179,3 +179,25 @@ $ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 $ sudo docker run --rm image-operator uname -m
 $ sudo docker run -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static -it image-operator
 ```
+
+# Postgres benchmarking
+- https://www.postgresql.org/docs/16/pgbench.html
+
+## Testing insert performance
+```
+$ sudo -iu postgres
+
+# create user as superuser with db creation privilege
+[postgres]$ createuser -s -d postgres_benchmark
+
+# create db owned by owner
+[postgres]$ createdb insert_benchmark -O postgres_benchmark
+
+[postgres]$ exit
+
+# init with empty database 
+$ pgbench -i -s 50 insert_benchmark -U postgres_benchmark
+
+# run insert command
+$ pgbench -c 89 -j 1 -t 1000 -P 5 -f <(echo 'INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (1, 2, 3, 4, current_timestamp)') insert_benchmark
+```
