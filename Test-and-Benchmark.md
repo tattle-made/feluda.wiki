@@ -1,8 +1,9 @@
 Tests are an essential part of `Feluda` as they make sure all the core components like `server`, `store` and `queue` are working properly.
 
+
 # Test
 > [!IMPORTANT]  
-> All the `test` files can be located at the `src/tests` folder. All the **tests** should be **run** from the `src` folder.
+> All the `test` files can be located at the `src/tests` folder. All the **tests** should be **run** from the `src` folder i.e. `/app` folder in the `docker conatiner`.
 
 ## Index and Search Tests as Client
 The index and search tests as client are needed to make sure if a media file (image and video) are being stored into Elasticsearch properly and can be searched as well. 
@@ -10,19 +11,15 @@ The index and search tests as client are needed to make sure if a media file (im
 To run the tests:
 ```sh
 # start the server
-cd src
 python server.py
 # next in a new terminal
-cd src
 python -m unittest tests.test_index_api_as_client
 ```
 This test will store (index) media files into Elasticsearch. Now we run the test to search for these files
 ```sh
 # start the server
-cd src
 python server.py
 # next in a new terminal
-cd src
 python -m unittest tests.test_search_api_as_client
 ```
 ## Elasticsearch Tests
@@ -44,13 +41,13 @@ python -m unittest tests.test_audio_es_vec
 ### Image Vector Resnet
 * The tests checks if the vector dimensions of an image are being extracted properly. 
 ```sh
-cd src/core/operators
+cd core/operators
 python -m unittest test_image_vec_rep_resnet.py
 ```
 ### Video Vector Resnet
 * The tests checks if the vector dimensions of a video are being extracted properly. 
 ```sh
-cd src/core/operators
+cd core/operators
 python -m unittest test_vid_vec_rep_resnet.py
 ```
 
