@@ -25,12 +25,23 @@ python server.py
 cd src
 python -m unittest tests.test_search_api_as_client
 ```
-### 3) ES Vec Test
-* This test will make sure data is being indexed and stored in `elasticsearch`
-* Make sure you are in the `src/api` folder or if you are running from docker, you should be in the `/app` folder
+## Elasticsearch Tests
+* These tests will make sure data is being indexed and stored in `elasticsearch`
+* The `server` doesn't have to be started to run these tests. Make sure you are in the `src` folder
+### ES Vec Test
 ```sh
-python -m unittest tests.test_es_vec.py
+python -m unittest tests.test_es_vec
 ```
+### ES Video Test
+```sh
+python -m unittest tests.test_video_es_vec
+```
+### ES Audio Test
+```sh
+python -m unittest tests.test_audio_es_vec
+```
+
+
 
 ## Test Operators
 ### Image Vector Resnet
