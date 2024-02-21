@@ -53,3 +53,9 @@ python -m unittest test_image_vec_rep_resnet
 cd src/core/operators
 python -m unittest test_vid_vec_rep_resnet.py
 ```
+
+# Benchmark
+> [!IMPORTANT]  
+> All the benchmark test files can be located at the `src/benchmark` folder. All the **files** should be **run** from the `src` folder. The benchmark tests help us assess the `throughput` of Feluda on AWS EC2 containers. 
+
+
