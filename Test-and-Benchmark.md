@@ -45,7 +45,7 @@ python -m unittest tests.test_audio_es_vec
 * The tests checks if the vector dimensions of an image are being extracted properly. 
 ```sh
 cd src/core/operators
-python -m unittest test_image_vec_rep_resnet
+python -m unittest test_image_vec_rep_resnet.py
 ```
 ### Video Vector Resnet
 * The tests checks if the vector dimensions of a video are being extracted properly. 
