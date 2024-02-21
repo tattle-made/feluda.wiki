@@ -5,7 +5,7 @@ Tests are an essential part of `Feluda` as they make sure all the core component
 > All the `test` files can be located at the `src/tests` folder. All the **tests** should be **run** from the `src` folder.
 
 ## Index and Search Tests as Client
-The index and search tests as client are needed to make sure if a media file (image and video) are being stored into elasticsearch properly and can be searched as well. 
+The index and search tests as client are needed to make sure if a media file (image and video) are being stored into Elasticsearch properly and can be searched as well. 
 
 To run the tests:
 ```sh
@@ -16,7 +16,7 @@ python server.py
 cd src
 python -m unittest tests.test_index_api_as_client
 ```
-This test will store (index) media files into elasticsearch. Now we run the test to search for these files
+This test will store (index) media files into Elasticsearch. Now we run the test to search for these files
 ```sh
 # start the server
 cd src
@@ -26,7 +26,7 @@ cd src
 python -m unittest tests.test_search_api_as_client
 ```
 ## Elasticsearch Tests
-* These tests will make sure data is being indexed and stored in `elasticsearch`
+* These tests will make sure data is being indexed and stored in `Elasticsearch`
 * The `server` doesn't have to be started to run these tests. Make sure you are in the `src` folder
 ### ES Vec Test
 ```sh
@@ -40,7 +40,7 @@ python -m unittest tests.test_video_es_vec
 ```sh
 python -m unittest tests.test_audio_es_vec
 ```
-## Test Operators
+## Operator Tests
 ### Image Vector Resnet
 * The tests checks if the vector dimensions of an image are being extracted properly. 
 ```sh
@@ -56,6 +56,30 @@ python -m unittest test_vid_vec_rep_resnet.py
 
 # Benchmark
 > [!IMPORTANT]  
-> All the benchmark test files can be located at the `src/benchmark` folder. All the **files** should be **run** from the `src` folder. The benchmark tests help us assess the `throughput` of Feluda on AWS EC2 containers. 
+> All the benchmark test files can be located at the `src/benchmark` folder. All the **files** should be **run** from the `src` folder. The benchmark tests help us assess the `throughput` of Feluda on AWS EC2 containers.
+
+## Video Benchmark
+* The video benchmarking has a separate `Dockerfile` hence will require a different docker build.
+* Then exec into the docker container to run the benchmark tests. 
+```sh
+# build the new docker container
+cd src
+docker build -t testvidvec:1 -f benchmark/vidvec/Dockerfile.vid_vec_rep_resnet . 
+docker run
+# now, keep the above running and in a new terminal
+docker exec -it testvidvec:1 /bin/sh
+./benchmark.sh
+```
+The `benchmark.sh` file will run different bench-marking tests to assess the throughput of Feluda video operators. 
+
+### To run an individual benchmark file
+For instance, if you just want to run the `src/benchmark/vidvec/video_vec_operator_time.py` file. That could be done this way:-
+```sh
+cd src
+./benchmark/vidvec/video_vec_operator_time.sh
+```
+
+ 
+
 
 
