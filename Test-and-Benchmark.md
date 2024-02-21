@@ -2,18 +2,28 @@ Tests are an essential part of `Feluda` as they make sure all the core component
 
 # Test
 > [!IMPORTANT]  
-> All the `test` files can be located at the `src/tests` folder. All the tests should be run from 
-### 1) Index API as client
-* This test will make sure if multi-modal data like text, image and video is `indexed` in `elasticsearch`
-* Navigate to the `tests` folder at `src/api/tests`. The test is named as - `test_index_api_as_client.py`.
+> All the `test` files can be located at the `src/tests` folder. All the **tests** should be **run** from the `src` folder.
+
+## Index and Search Tests as Client
+The index and search tests as client are needed to make sure if a media file (image and video) are being stored into elasticsearch properly and can be searched as well. 
+
+To run the tests:
 ```sh
-python -m unittest test_index_api_as_client.py
+# start the server
+cd src
+python server.py
+# next in a new terminal
+cd src
+python -m unittest tests.test_index_api_as_client
 ```
-### 2) Search API as client
-* This test will make sure if indexed data can be `searched` in `elasticsearch`
-* Navigate to the `tests` folder at `src/api/tests`. The test is named as - `test_search_api_as_client.py`.
+This test will store (index) media files into elasticsearch. Now we run the test to search for these files
 ```sh
-python -m unittest test_search_api_as_client.py
+# start the server
+cd src
+python server.py
+# next in a new terminal
+cd src
+python -m unittest tests.test_search_api_as_client
 ```
 ### 3) ES Vec Test
 * This test will make sure data is being indexed and stored in `elasticsearch`
