@@ -1,6 +1,8 @@
-Tests are an essential part of Feluda as they make sure all the functions like `index`, `search`, `health` etc are working properly.
+Tests are an essential part of `Feluda` as they make sure all the core components like `server`, `store` and `queue` are working properly.
 
-## Test
+# Test
+> [!IMPORTANT]  
+> All the `test` files can be located at the `src/tests` folder. All the tests should be run from 
 ### 1) Index API as client
 * This test will make sure if multi-modal data like text, image and video is `indexed` in `elasticsearch`
 * Navigate to the `tests` folder at `src/api/tests`. The test is named as - `test_index_api_as_client.py`.
