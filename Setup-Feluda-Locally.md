@@ -18,6 +18,8 @@ git clone https://github.com/tattle-made/feluda.git
 ```
 
 ## Step 2 - Basic Setup
-- Set environment variables by replacing the credentials in `/src/api/.env-template` with your credentials. Rename the file to `development.env`.
+* Create a new file called `development.env` in the `src` folder.
+* Copy the contenets from `/src/.env-template`
+Set environment variables by replacing the credentials in `/src/api/.env-template` with your credentials. Rename the file to `development.env`.
 
 
