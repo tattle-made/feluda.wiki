@@ -17,9 +17,37 @@ First step is to clone the repo.
 git clone https://github.com/tattle-made/feluda.git
 ```
 
-## Step 2 - Basic Setup
+## Step 2 - Setting up Environment Variables
 * Create a new file called `development.env` in the `src` folder.
-* Copy the contenets from `/src/.env-template`
-Set environment variables by replacing the credentials in `/src/api/.env-template` with your credentials. Rename the file to `development.env`.
+* Copy the contents from `/src/.env-template` into the `development.env` file
+* Replace the value of `MQ_USERNAME` with the value of `RABBITMQ_DEFAULT_USER` and `MQ_PASSWORD` with the value of `RABBITMQ_DEFAULT_PASS` from `docker-compose.yml`.
+* The `development.env` file should look like this now.
+```env
+MQ_USERNAME=admin
+MQ_PASSWORD=Admin123
+MQ_HOST=rabbitmq
+AWS_ACCESS_KEY_ID=XXXXXX
+AWS_SECRET_ACCESS_KEY=XXXXXX
+AWS_BUCKET=XXXXX
+S3_CREDENTIALS_PATH = XXXXX/XXXXX
+GOOGLE_APPLICATION_CREDENTIALS="credentials.json"
+ES_HOST=es
+ES_USERNAME=XXXXX
+ES_PASSWORD=XXXXX
+ES_IMG_INDEX=imgsearch
+ES_TXT_INDEX=txtsearch
+ES_VID_INDEX=vidsearch
+``` 
+
+## Step 3 - Building the Docker Containers
+* The next step is to build the `Docker Containers`. Run the following command to bring up the docker containers.
+```sh
+docker-compose up
+```
+> [!TIP]
+> To just bring up the relevant docker containers, you can also run `docker-compose up queue store api`
+
+
+
 
 
