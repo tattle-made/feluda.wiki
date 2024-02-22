@@ -15,6 +15,7 @@ docker-exec -it python -m unittest test_index_api_as_client.py
 First step is to clone the repo. 
 ```sh
 git clone https://github.com/tattle-made/feluda.git
+cd feluda/
 ```
 
 ## Step 2 - Setting up Environment Variables
