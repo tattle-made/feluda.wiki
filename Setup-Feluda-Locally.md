@@ -45,6 +45,22 @@ docker-compose up
 docker exec -it feluda_api /bin/zsh
 ```
 
+## Step 4 - Installing Packages for Operators.
+* After entering the `feluda_api` container, the next step is to install python libraries for the operators you want to see in action. 
+* Each operator has to be <u>installed separately</u>.
+* Let's say you wish to install the `image vec` and `video vec` operator. 
+```sh
+cd core/operators
+pip install -r image_vec_rep_resnet_requirements.txt 
+pip install -r vid_vec_rep_resnet_requirements.txt
+```
+* This will install all the required python libraries for each needed operator.
+* To update the packages, see detailed documentation for it below. 
+
+
+## Updating Pacakges
+ 
+
 
 
 
