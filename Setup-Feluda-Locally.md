@@ -79,6 +79,7 @@ python server.py
 # keep the server running and in a new terminal
 python -m unittest tests.test_index_api_as_client
 ```
+* You can verify that the server is running by opening: http://localhost:7000/
 * This test will store (index) media files into Elasticsearch. Now we run the test to search for these files
 ```sh
 # start the server (if not already done)
