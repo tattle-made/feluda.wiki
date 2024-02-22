@@ -68,6 +68,19 @@ python -m unittest test_<operator>.py
 * The best way to see the working of Feluda is by running `tests`.
 * Lets run a test that indexes (stores) and searches for `media files`.
 * Make sure you are inside the `feluda_api` docker container, and in the `src` folder i.e. the `/app` folder in docker.
+```sh
+# start the server
+python server.py
+# keep the server running and in a new terminal
+python -m unittest tests.test_index_api_as_client
+```
+* This test will store (index) media files into Elasticsearch. Now we run the test to search for these files
+```sh
+# start the server (if not already done)
+python server.py
+# next in a new terminal
+python -m unittest tests.test_search_api_as_client
+```
 
 
 
@@ -87,8 +100,8 @@ pip install --upgrade pip-tools
 TMPDIR=<temp_dir> pip-compile --verbose --emit-index-url --emit-find-links --find-links https://download.pytorch.org/whl/torch_stable.html requirements.in
 
 # Updating operators
-$ cd src/core/operators/
-$ TMPDIR=<temp_dir> pip-compile --verbose --emit-index-url --emit-find-links <OPERATOR>_requirements.in
+cd src/core/operators/
+TMPDIR=<temp_dir> pip-compile --verbose --emit-index-url --emit-find-links <OPERATOR>_requirements.in
 ```
 ### Updating specific packages in `requirements.txt`
 This is useful to update dependencies e.g. when using `pip-audit`
