@@ -45,7 +45,12 @@ ES_VID_INDEX=vidsearch
 docker-compose up
 ```
 > [!TIP]
-> To just bring up the relevant docker containers, you can also run `docker-compose up queue store api`
+> To just bring up the **relevant** docker containers, you can also run `docker-compose up queue store api`
+
+* Now to install the operators and see Feluda in action, we have to exec into the `feluda_api` docker container. 
+```sh
+docker exec -it feluda_api /bin/zsh
+```
 
 
 
