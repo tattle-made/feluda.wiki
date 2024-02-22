@@ -56,6 +56,13 @@ pip install -r vid_vec_rep_resnet_requirements.txt
 ```
 * This will install all the required python libraries for each needed operator.
 * To update the packages, see detailed documentation for it [below](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally#updating-pacakges).
+### Running the Test for the Operator
+* To properly check if the operator has been installed and working properly, you can run the test for the operator. 
+```sh
+cd core/operators
+python -m unittest test_<operator>.py
+```
+* A detailed test documentation can be found [here](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark#operator-tests).
 
 
 ## Updating Pacakges
