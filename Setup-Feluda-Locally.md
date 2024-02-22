@@ -64,7 +64,14 @@ python -m unittest test_<operator>.py
 ```
 * A detailed test documentation can be found [here](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark#operator-tests).
 
+## Step 5 - Seeing Feluda in Action
+* The best way to see the working of Feluda is by running `tests`.
+* Lets run a test that indexes (stores) and searches for `media files`.
+* Make sure you are inside the `feluda_api` docker container, and in the `src` folder i.e. the `/app` folder in docker.
 
+
+
+-------
 ## Updating Pacakges
 1. Update packages in `src/requirements.in` or operator specific requirements file: `src/core/operators/<operator>_requirements.in`.
 2. Use `pip-compile` to generate `requirements.txt`.
