@@ -59,8 +59,28 @@ pip install -r vid_vec_rep_resnet_requirements.txt
 
 
 ## Updating Pacakges
- 
+1. Update packages in `src/requirements.in` or operator specific requirements file: `src/core/operators/<operator>_requirements.in`.
+2. Use `pip-compile` to generate `requirements.txt`.
+3. Follow the steps below to generate `requirements.txt`
 
+- Use a custom `tmp` directory to avoid memory issues.
+- Do not use `--generate-hashes` flag for `pip-compile` since the cpu version of `pytorch` is being used from official repository as it is not available in `pypi`. `pip-compile` will manually generate the hash for the architecture specific file and the code will not be compatible with other architectures.
+- If an operator defaults to a higher version than allowed by feluda core `requirements.txt`, manually edit the `<operator>_requirements.txt` to the compatible version. Then run `pip install`. If it runs without errors, the package version is valid for the operator. 
+
+```sh
+cd src/
+pip install --upgrade pip-tools
+TMPDIR=<temp_dir> pip-compile --verbose --emit-index-url --emit-find-links --find-links https://download.pytorch.org/whl/torch_stable.html requirements.in
+
+# Updating operators
+$ cd src/core/operators/
+$ TMPDIR=<temp_dir> pip-compile --verbose --emit-index-url --emit-find-links <OPERATOR>_requirements.in
+```
+### Updating specific packages in `requirements.txt`
+This is useful to update dependencies e.g. when using `pip-audit`
+```sh
+TMPDIR=<temp_dir> pip-compile --verbose --find-links https://download.pytorch.org/whl/torch_stable.html --upgrade-package <package>==<version> --upgrade-package <package>
+```
 
 
 
