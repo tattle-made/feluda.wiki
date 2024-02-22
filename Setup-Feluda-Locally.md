@@ -40,8 +40,11 @@ docker-compose up
 > [!TIP]
 > To just bring up the <u>relevant</u> docker containers, you can also run `docker-compose up queue store api`
 * To verify if every service is up, visit the following URLs:
+
 elasticsearch: http://localhost:9200/
+
 rabbitmq UI: http://localhost:15672/
+
 * Now to install the operators and see Feluda in action, we have to exec into the `feluda_api` docker container. 
 ```sh
 docker exec -it feluda_api /bin/zsh
