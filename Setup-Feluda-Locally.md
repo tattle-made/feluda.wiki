@@ -81,9 +81,8 @@ python server.py
 # next in a new terminal
 python -m unittest tests.test_search_api_as_client
 ```
-
-
-
+-------
+#### Feluda is now successfully running and setup locally for development.
 -------
 ## Updating Pacakges
 1. Update packages in `src/requirements.in` or operator specific requirements file: `src/core/operators/<operator>_requirements.in`.
