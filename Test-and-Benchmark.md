@@ -1,7 +1,7 @@
 Tests are an essential part of `Feluda` as they make sure all the core components like `server`, `store` and `queue` are working properly.
 
 > [!NOTE]  
-> Before running the tests, make sure you have `Feluda` setup and relevant operators `installed`.
+> Before running the tests, make sure you have `Feluda` setup and relevant operators `installed`. Follow the instructions [listed here](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally) to setup Feluda locally.
 
 # Test
 > [!IMPORTANT]  
