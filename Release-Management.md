@@ -16,7 +16,7 @@
 	- severe bug in code eg scalability issues
 
 # Github workflow (yaml)
-- docker-push-<operator>
+- docker-push-\<operator\>
 - deploy-staging
 	- deploy docker containers to staging with dev requirements
 - deploy-production
