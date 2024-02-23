@@ -22,13 +22,13 @@
 - deploy-production
 	- deploy docker containers to production without dev requirements
 	- notify on slack
-ON PR - development or security/hotfix branch
+- On PR - development or security/hotfix branch
 	- sast security testing - high+ severity eg bandit
-ON merge - development or security/hotfix
+- ON merge - development or security/hotfix
 	- deploy latest:dev operators to dockerhub
 	- deploy-staging
 	- all unit, integration, benchmark tests running on ALL architectures
-ON Merge - main
+- ON Merge - main
 	- create versioned release/tag with latest PR commit
 	- deploy versioned:production operators to dockerhub
 	- deploy-production
