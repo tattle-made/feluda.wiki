@@ -10,8 +10,8 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
   api:
     container_name: feluda_api
     build:
-      context: ./src/worker
-      dockerfile: Dockerfile.test_worker
+      context: ./src
+      dockerfile: worker/Dockerfile.test_worker
       target: debug
 ```
 2. Start the docker container
