@@ -54,11 +54,12 @@ python -m unittest test_vid_vec_rep_resnet.py
 ```
 ## Run all the tests inside a folder
 * To run all the tests inside the `tests` folder
+* Make sure you are in the `/app` folder in the docker container
 ```sh
 # start the server
 python server.py
 # keep the server running, and in a new terminal
-python -m unittest discover -s tests -p "test_*.py"
+nose2 tests
 ```
 
 # Benchmark
