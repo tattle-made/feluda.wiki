@@ -5,14 +5,26 @@ All the worker files can be found at `src/worker/` folder.
 This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on the file and the output vector is stored in `elasticsearch`
 
 ### Getting the worker running
-1. Modify the `docker-compose.yml` file to link the correct Dockerfile in `api` container
+1. Modify the `docker-compose.yml` file to include a container for the `worker`.
 ```yml
-  api:
-    container_name: feluda_api
+  worker:
+    container_name: feluda_worker
     build:
       context: ./src
       dockerfile: worker/Dockerfile.test_worker
       target: debug
+    volumes:
+      - ./src:/app
+    env_file: ./src/development.env
+    ports:
+      - 7000:7000
+      - 5678:5678
+    command: tail -f /dev/null
+    depends_on:
+      store:
+        condition: service_started
+      queue:
+        condition: service_started
 ```
 2. Start the docker container
 ```sh
