@@ -43,3 +43,23 @@ Keep the worker running and in a new termainl run the `test_writer` file, that s
 ```sh
 python -m worker.vidvec.test_writer
 ```
+
+### Manual Dev Testing of RabbitMQ Disconnecting
+- To test if the worker and try reconnecting to RabbitMQ when MQ crashes, follow the below steps
+Separately bring up the docker containers 
+```sh
+docker-compose up -d store
+docker-compose up -d queue
+docker-compose up -d worker
+```
+Bring down the `queue` docker container to stop RabbitMQ
+```sh
+docker-compose up -d --scale queue=0
+```
+Check the worker logs, it will show an disconnection error and try reconnecting.
+
+To bring the `queue` docker container back up
+```sh
+docker-compose up -d --scale queue=0
+```
+Now the worker should start working and it will re-queue the media files
