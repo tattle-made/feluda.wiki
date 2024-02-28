@@ -11,7 +11,7 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
     container_name: feluda_worker
     build:
       context: ./src
-      dockerfile: worker/Dockerfile.test_worker
+      dockerfile: worker/vidvec/Dockerfile.test_video_worker
       target: debug
     volumes:
       - ./src:/app
@@ -37,11 +37,11 @@ docker exec -it feluda_api /bin/sh
 4. Run the worker 
 First run the `worker/test_worker.py` file. Make sure you are in the `/app` folder in the docker container. 
 ```sh
-python -m worker.vidvec.test_worker
+python -m worker.vidvec.test_video_worker
 ```
 Keep the worker running and in a new termainl run the `test_writer` file, that sends media files to the worker
 ```sh
-python -m worker.vidvec.test_writer
+python -m worker.vidvec.test_video_writer
 ```
 
 ### Manual Dev Testing of RabbitMQ Disconnecting
