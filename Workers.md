@@ -34,11 +34,6 @@ docker-compose up
 ```sh
 docker exec -it feluda_api /bin/sh
 ```
-Install libraries
-```cd
-pip install PyYAML dacite numpy elasticsearch pika opencv-python-headless scipy
-pip install torch==2.2.0+cpu torchvision==0.17.0+cpu --find-links https://download.pytorch.org/whl/torch_stable.html
-```
 4. Run the worker 
 First run the `worker/test_worker.py` file. Make sure you are in the `/app` folder in the docker container. 
 ```sh
