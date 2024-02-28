@@ -37,9 +37,9 @@ docker exec -it feluda_api /bin/sh
 4. Run the worker 
 First run the `worker/test_worker.py` file. Make sure you are in the `/app` folder in the docker container. 
 ```sh
-python -m worker.test_worker
+python -m worker.vidvec.test_worker
 ```
 Keep the worker running and in a new termainl run the `test_writer` file, that sends media files to the worker
 ```sh
-python -m worker.test_writer
+python -m worker.vidvec.test_writer
 ```
