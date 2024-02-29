@@ -24,12 +24,12 @@
 	- notify on slack
 - On PR - development or security/hotfix branch
 	- sast security testing - high+ severity eg bandit
+	- all unit tests running
 - ON merge - development or security/hotfix
 	- deploy latest:dev operators to dockerhub
 	- deploy-staging
-	- all unit, integration, benchmark tests running on ALL architectures
 - ON Merge - main
-	- create versioned release/tag with latest PR commit
+	- create versioned release/tag with latest PR commit on github
 	- deploy versioned:production operators to dockerhub
 	- deploy-production
 		- we should also setup locust production monitoring for failure event thresholds
