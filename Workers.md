@@ -74,3 +74,8 @@ Check the worker logs, it will show an disconnection error and try reconnecting.
 docker-compose up -d --scale queue=1
 ```
 Now the worker should reconnect to RabbitMQ and start consuming messages where it left off.
+
+## Related Links
+
+1. [Github actions](https://github.com/tattle-made/feluda/blob/main/.github/workflows/docker-push-vidvec-worker-staging.yml)
+2. [Images on Dockerhub](https://hub.docker.com/r/tattletech/feluda-operator-vidvec/tags) 
