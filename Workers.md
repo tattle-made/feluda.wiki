@@ -11,7 +11,7 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
     container_name: feluda_worker
     build:
       context: ./src
-      dockerfile: worker/vidvec/Dockerfile.test_video_worker
+      dockerfile: worker/vidvec/Dockerfile.video_worker
       target: debug
     volumes:
       - ./src:/app
