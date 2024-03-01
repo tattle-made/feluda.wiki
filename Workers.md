@@ -83,6 +83,7 @@ Now the worker should reconnect to RabbitMQ and start consuming messages where i
 # Audio Worker
 This is a test worker that begins a Rabbit MQ queue, audio operator is ran on the file and the output vector is stored in `elasticsearch`
 ## Getting the worker running
+1. Modify the `docker-compose.yml` file to include a container for the `worker`.
 ```yml
   worker:
     container_name: feluda_worker
@@ -100,4 +101,23 @@ This is a test worker that begins a Rabbit MQ queue, audio operator is ran on th
       queue:
         condition: service_started
 ```
+2. Start the docker container
+```sh
+docker-compose up store queue worker
+```
+3. Exec into the feluda_worker container and install relevant python libraries
+```sh
+docker exec -it feluda_worker /bin/sh
+```
+4. Run the worker  
+Make sure you are in the `/app` folder in the docker container. Then run the `worker/audiovec/audio_worker.py` file using the following command :  
+```sh
+python -m worker.audiovec.audio_worker
+```
+5. Keep the worker running and in a new terminal run the `audio_payload_writer` script, that sends payload(containing the media urls) to the worker
+```sh
+python -m worker.audiovec.audio_payload_writer
+```
+### Manual Dev Testing of RabbitMQ Disconnecting
+Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tattle-made/feluda/wiki/Workers#manual-dev-testing-of-rabbitmq-disconnecting)
 
