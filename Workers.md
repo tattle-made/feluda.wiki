@@ -16,9 +16,6 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
     volumes:
       - ./src:/app
     env_file: ./src/development.env
-    ports:
-      - 7000:7000
-      - 5678:5678
     command: tail -f /dev/null
     depends_on:
       store:
@@ -28,38 +25,52 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
 ```
 2. Start the docker container
 ```sh
-docker-compose up
+docker-compose up store queue worker
 ```
-3. Exec into the feluda_api container and install relevant python libraries
+3. Exec into the feluda_worker container and install relevant python libraries
 ```sh
-docker exec -it feluda_api /bin/sh
+docker exec -it feluda_worker /bin/sh
 ```
-4. Run the worker 
-First run the `worker/test_worker.py` file. Make sure you are in the `/app` folder in the docker container. 
+4. Run the worker  
+Make sure you are in the `/app` folder in the docker container. Then run the `worker/vidvec/test_video_worker.py` file using the following command :  
 ```sh
 python -m worker.vidvec.test_video_worker
 ```
-Keep the worker running and in a new termainl run the `test_writer` file, that sends media files to the worker
+Keep the worker running and in a new terminal run the `test_writer` script, that sends payload(containing the media urls) to the worker
 ```sh
 python -m worker.vidvec.test_video_writer
 ```
 
 ### Manual Dev Testing of RabbitMQ Disconnecting
-- To test if the worker and try reconnecting to RabbitMQ when MQ crashes, follow the below steps
-Separately bring up the docker containers 
+- To test if the worker and try reconnecting to RabbitMQ when MQ crashes, follow the below steps. 
+
+1. Bring up the docker containers individually. 
 ```sh
 docker-compose up -d store
 docker-compose up -d queue
 docker-compose up -d worker
 ```
-Bring down the `queue` docker container to stop RabbitMQ
+
+2. Run the worker
+```sh
+docker exec -it feluda_worker /bin/sh
+python -m worker.vidvec.test_video_worker
+```
+
+3. Run the writer
+```sh
+docker exec -it feluda_worker /bin/sh
+python -m worker.vidvec.test_video_writer
+```
+
+4. The writer will add 15 messages to the queue, which the worker processing serially. While this processing is happening, you should bring down the `queue` container to stop RabbitMQ
 ```sh
 docker-compose up -d --scale queue=0
 ```
 Check the worker logs, it will show an disconnection error and try reconnecting.
 
-To bring the `queue` docker container back up
+5. To bring the `queue` docker container back up
 ```sh
-docker-compose up -d --scale queue=0
+docker-compose up -d --scale queue=1
 ```
-Now the worker should start working and it will re-queue the media files
+Now the worker should reconnect to RabbitMQ and start consuming messages where it left off.
