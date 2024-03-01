@@ -1,10 +1,9 @@
 A worker is used to deploy operators at scale. All the worker files can be found at `src/worker/` folder.
 
-----
-## Video Worker
+# Video Worker
 This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on the file and the output vector is stored in `elasticsearch`
 
-### Getting the worker running
+## Getting the worker running
 1. Modify the `docker-compose.yml` file to include a container for the `worker`.
 ```yml
   worker:
@@ -75,7 +74,10 @@ docker-compose up -d --scale queue=1
 ```
 Now the worker should reconnect to RabbitMQ and start consuming messages where it left off.
 
-## Related Links
+## Related Links for Video Worker
 
 1. [Github actions](https://github.com/tattle-made/feluda/blob/main/.github/workflows/docker-push-vidvec-worker-staging.yml)
 2. [Images on Dockerhub](https://hub.docker.com/r/tattletech/feluda-operator-vidvec/tags) 
+
+
+# Audio Worker
