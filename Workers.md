@@ -1,4 +1,4 @@
-All the worker files can be found at `src/worker/` folder.
+A worker is used to deploy operators at scale. All the worker files can be found at `src/worker/` folder.
 
 ----
 ## Video Worker
