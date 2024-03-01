@@ -81,3 +81,23 @@ Now the worker should reconnect to RabbitMQ and start consuming messages where i
 
 
 # Audio Worker
+This is a test worker that begins a Rabbit MQ queue, audio operator is ran on the file and the output vector is stored in `elasticsearch`
+## Getting the worker running
+```yml
+  worker:
+    container_name: feluda_worker
+    build:
+      context: ./src
+      dockerfile: worker/vidvec/Dockerfile.audio_worker
+      target: debug
+    volumes:
+      - ./src:/app
+    env_file: ./src/development.env
+    command: tail -f /dev/null
+    depends_on:
+      store:
+        condition: service_started
+      queue:
+        condition: service_started
+```
+
