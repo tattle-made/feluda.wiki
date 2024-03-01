@@ -32,13 +32,13 @@ docker-compose up store queue worker
 docker exec -it feluda_worker /bin/sh
 ```
 4. Run the worker  
-Make sure you are in the `/app` folder in the docker container. Then run the `worker/vidvec/test_video_worker.py` file using the following command :  
+Make sure you are in the `/app` folder in the docker container. Then run the `worker/vidvec/video_worker.py` file using the following command :  
 ```sh
-python -m worker.vidvec.test_video_worker
+python -m worker.vidvec.video_worker
 ```
-Keep the worker running and in a new terminal run the `test_writer` script, that sends payload(containing the media urls) to the worker
+Keep the worker running and in a new terminal run the `video_payload_writer` script, that sends payload(containing the media urls) to the worker
 ```sh
-python -m worker.vidvec.test_video_writer
+python -m worker.vidvec.video_payload_writer
 ```
 
 ### Manual Dev Testing of RabbitMQ Disconnecting
@@ -54,13 +54,13 @@ docker-compose up -d worker
 2. Run the worker
 ```sh
 docker exec -it feluda_worker /bin/sh
-python -m worker.vidvec.test_video_worker
+python -m worker.vidvec.video_worker
 ```
 
 3. Run the writer
 ```sh
 docker exec -it feluda_worker /bin/sh
-python -m worker.vidvec.test_video_writer
+python -m worker.vidvec.video_payload_writer
 ```
 
 4. The writer will add 15 messages to the queue, which the worker processing serially. While this processing is happening, you should bring down the `queue` container to stop RabbitMQ
