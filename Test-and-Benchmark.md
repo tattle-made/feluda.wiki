@@ -73,7 +73,7 @@ nose2 tests
 # build the new docker container
 cd src
 docker build -t testvidvec:1 -f benchmark/vidvec/Dockerfile.vid_vec_rep_resnet . 
-docker run
+docker run testvidvec:1
 # now, keep the above running and in a new terminal
 docker exec -it testvidvec:1 /bin/sh
 ./benchmark.sh
