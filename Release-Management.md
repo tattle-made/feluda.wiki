@@ -25,9 +25,16 @@
 - On PR - development or security/hotfix branch
 	- sast security testing - high+ severity eg bandit
 	- all unit tests running
-- ON merge - development or security/hotfix
-	- deploy latest:dev operators to dockerhub
-	- deploy-staging
+
+Note: this is not technically possible since it is a security risk. Manually do the following steps
+Refer: 
+- https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions#using-secrets-in-a-workflow
+- https://securitylab.github.com/research/github-actions-preventing-pwn-requests/
+
+- ~ON merge - development or security/hotfix~
+	- ~deploy latest:dev operators to dockerhub~
+	- ~deploy-staging~
+
 - ON Merge - main
 	- create versioned release/tag with latest PR commit on github
 	- deploy versioned:production operators to dockerhub
