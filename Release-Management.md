@@ -39,5 +39,6 @@ Refer:
 	- create versioned release/tag with latest PR commit on github
 	- deploy versioned:production operators to dockerhub
 	- deploy-production
+		- notify on slack
 		- we should also setup locust production monitoring for failure event thresholds
 	- sync development and security/hotfix branch with main
