@@ -55,6 +55,7 @@ docker exec --user python -it feluda_api /bin/sh
 * Each operator has to be <u>installed separately</u>.
 * Let's say you wish to install the `image vec` and `video vec` operator. 
 ```sh
+. ./venv/bin/activate
 cd core/operators
 pip install -r image_vec_rep_resnet_requirements.txt 
 pip install -r vid_vec_rep_resnet_requirements.txt
