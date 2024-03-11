@@ -29,15 +29,15 @@ python -m unittest tests.test_search_api_as_client
 * The `server` doesn't have to be started to run these tests. Make sure you are in the `src` folder
 ### ES Vec Test
 ```sh
-python -m unittest tests.test_es_vec
+python -m unittest tests.core.store.test_es_vec
 ```
 ### ES Video Test
 ```sh
-python -m unittest tests.test_video_es_vec
+python -m unittest tests.core.store.test_video_es_vec
 ```
 ### ES Audio Test
 ```sh
-python -m unittest tests.test_audio_es_vec
+python -m unittest tests.core.store.test_audio_es_vec
 ```
 ## Operator Tests
 ### Image Vector Resnet
