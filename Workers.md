@@ -28,7 +28,7 @@ docker-compose up store queue worker
 ```
 3. Exec into the feluda_worker container and install relevant python libraries
 ```sh
-docker exec -it feluda_worker /bin/sh
+docker exec --user python -it feluda_worker /bin/sh
 ```
 4. Run the worker  
 Make sure you are in the `/app` folder in the docker container. Then run the `worker/vidvec/video_worker.py` file using the following command :  
@@ -52,13 +52,13 @@ docker-compose up -d worker
 
 2. Run the worker
 ```sh
-docker exec -it feluda_worker /bin/sh
+docker exec --user python -it feluda_worker /bin/sh
 python -m worker.vidvec.video_worker
 ```
 
 3. Run the writer
 ```sh
-docker exec -it feluda_worker /bin/sh
+docker exec --user python -it feluda_worker /bin/sh
 python -m worker.vidvec.video_payload_writer
 ```
 
@@ -107,7 +107,7 @@ docker-compose up store queue worker
 ```
 3. Exec into the feluda_worker container and install relevant python libraries
 ```sh
-docker exec -it feluda_worker /bin/sh
+docker exec --user python -it feluda_worker /bin/sh
 ```
 4. Run the worker  
 Make sure you are in the `/app` folder in the docker container. Then run the `worker/audiovec/audio_worker.py` file using the following command :  
