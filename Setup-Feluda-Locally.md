@@ -58,6 +58,7 @@ docker exec -it feluda_api /bin/sh
 cd core/operators
 pip install -r image_vec_rep_resnet_requirements.txt 
 pip install -r vid_vec_rep_resnet_requirements.txt
+pip install -r audio_vec_embedding_requirements.txt
 ```
 * This will install all the required python libraries for each needed operator.
 * To update the packages, see detailed documentation for it [below](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally#updating-pacakges).
