@@ -47,7 +47,7 @@ rabbitmq UI: http://localhost:15672/
 
 * Now to install the operators and see Feluda in action, we have to exec into the `feluda_api` docker container. 
 ```sh
-docker exec -it feluda_api /bin/sh
+docker exec --user python -it feluda_api /bin/sh
 ```
 
 ## Step 4 - Installing Packages for Operators.
