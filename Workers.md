@@ -89,7 +89,7 @@ This is a test worker that begins a Rabbit MQ queue, audio operator is ran on th
     container_name: feluda_worker
     build:
       context: ./src
-      dockerfile: worker/vidvec/Dockerfile.audio_worker
+      dockerfile: worker/audiovec/Dockerfile.audio_worker
       target: debug
     volumes:
       - ./src:/app
