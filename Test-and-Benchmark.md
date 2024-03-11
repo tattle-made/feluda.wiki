@@ -75,7 +75,7 @@ cd src
 docker build -t testvidvec:1 -f benchmark/vidvec/Dockerfile.vid_vec_rep_resnet . 
 docker run testvidvec:1
 # now, keep the above running and in a new terminal
-docker exec -it testvidvec:1 /bin/sh
+docker exec --user python -it testvidvec:1 /bin/sh
 ./benchmark.sh
 ```
 The `benchmark.sh` file will run different bench-marking tests to assess the throughput of Feluda video operators. 
