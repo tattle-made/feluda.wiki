@@ -44,6 +44,8 @@ Refer:
 	- sync development and security/hotfix branch with main
 
 - ON Adding new operator
-	- update pr-security.yml workflow - add pip audit for operator requirements
-	- update merge-main.yml workflow - push operator images to dockerhub
-	- update pyproject.toml - add assets new operator to release
+  - update `.ci/docker-compose.yml` - add tests to run in ci
+  - update `pr-security.yml` workflow - add pip audit for operator requirements
+- ON Adding new worker (operator)
+  - update `merge-main.yml` workflow - push operator images to dockerhub
+  - update `pyproject.toml` - add assets new operator to release
