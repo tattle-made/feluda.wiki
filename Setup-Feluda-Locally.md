@@ -30,6 +30,8 @@ ES_PASSWORD=XXXXX
 ES_IMG_INDEX=imgsearch
 ES_TXT_INDEX=txtsearch
 ES_VID_INDEX=vidsearch
+WSGI_HOST=localhost
+WSGI_DEBUG=True
 ``` 
 
 ## Step 3 - Building the Docker Containers
