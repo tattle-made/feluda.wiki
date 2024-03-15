@@ -30,6 +30,10 @@ docker-compose up store queue worker
 ```sh
 docker exec --user python -it feluda_worker /bin/sh
 ```
+
+> [!NOTE]  
+> You can now run all the tests inside the worker, apart from those requiring `python server.py` and tests for other operators. Follow the instructions [listed here](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark).
+
 4. Run the worker  
 Make sure you are in the `/app` folder in the docker container. Then run the `worker/vidvec/video_worker.py` file using the following command :  
 ```sh
@@ -109,6 +113,10 @@ docker-compose up store queue worker
 ```sh
 docker exec --user python -it feluda_worker /bin/sh
 ```
+
+> [!NOTE]  
+> You can now run all the tests inside the worker, apart from those requiring `python server.py` and tests for other operators. Follow the instructions [listed here](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark).
+
 4. Run the worker  
 Make sure you are in the `/app` folder in the docker container. Then run the `worker/audiovec/audio_worker.py` file using the following command :  
 ```sh
