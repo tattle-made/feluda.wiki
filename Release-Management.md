@@ -17,6 +17,7 @@
 
 # Github workflow (yaml)
 - docker-push-\<operator\>
+  - NOTE: Select the required branch from Github Actions tab before triggering manual workflows for pushing docker staging images to dockerhub 
 - deploy-staging
 	- deploy docker containers to staging with dev requirements
 - deploy-production
