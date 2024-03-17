@@ -51,6 +51,8 @@ rabbitmq UI: http://localhost:15672/
 ```sh
 docker exec --user python -it feluda_api /bin/sh
 ```
+> [!NOTE]  
+> You can verify that you are running as the python user by running `$ whoami`
 
 ## Step 4 - Installing Packages for Operators.
 * After entering the `feluda_api` container, the next step is to install python libraries for the operators you want to see in action. 
@@ -67,6 +69,10 @@ pip install --require-hashes --no-deps -r audio_vec_embedding_requirements.txt
 ```
 * This will install all the required python libraries for each needed operator.
 * To update the packages, see detailed documentation for it [below](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally#updating-pacakges).
+> [!NOTE]  
+> You can verify that the packages are installed by running `$ pip list`
+
+
 ### Running the Test for the Operator
 * To properly check if the operator has been installed and working properly, you can run the test for the operator. 
 ```sh
