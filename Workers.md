@@ -22,9 +22,9 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
       queue:
         condition: service_started
 ```
-For a pre-built ARM image, run the following command first and use the following settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
+For a pre-built ARM image, run the following command first and use the following docker compose file settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
 ```
-docker run --platform linux/arm64 -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static -it <built-arm-image>
+$ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 ```
 ```yml
   worker:
