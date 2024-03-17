@@ -118,7 +118,9 @@ TMPDIR=<temp_dir> pip-compile --verbose --generate-hashes --emit-index-url --emi
 ```
 
 ### Modify generated `requirements.txt` for platform specific torch packages
-NOTE: Update the command to match python docker image version
+> [!NOTE]  
+> Update the command to match python docker image version
+
 ```sh
 # Download package to find hash - you will get an error message if the package has been previously downloaded without the hash. The hash value will be printed in the message. Use that hash
 
