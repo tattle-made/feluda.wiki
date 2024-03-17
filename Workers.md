@@ -11,7 +11,7 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
     build:
       context: ./src
       dockerfile: worker/vidvec/Dockerfile.video_worker
-      target: debug
+      target: production
     volumes:
       - ./src:/app
     env_file: ./src/development.env
