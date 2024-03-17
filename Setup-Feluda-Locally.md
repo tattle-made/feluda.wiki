@@ -57,7 +57,7 @@ docker exec --user python -it feluda_api /bin/sh
 * Each operator has to be <u>installed separately</u>.
 * Let's say you wish to install the `image vec` and `video vec` operator. 
 > [!NOTE]  
-> The `--no-deps` flag is required to prevent auto-update [issues](https://stackoverflow.com/questions/75729749/getting-error-in-require-hashes-mode-all-requirements-must-have-their-versi)
+> The `--no-deps` flag is required to prevent hash mismatch due to auto-update [issues](https://stackoverflow.com/questions/75729749/getting-error-in-require-hashes-mode-all-requirements-must-have-their-versi)
 ```sh
 . ./venv/bin/activate
 cd core/operators
