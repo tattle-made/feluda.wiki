@@ -66,6 +66,9 @@ cd core/operators
 pip install --require-hashes --no-deps -r image_vec_rep_resnet_requirements.txt 
 pip install --require-hashes --no-deps -r vid_vec_rep_resnet_requirements.txt
 pip install --require-hashes --no-deps -r audio_vec_embedding_requirements.txt
+# cd out again for running tests
+cd ..
+cd ..
 deactivate
 ```
 * This will install all the required python libraries for each needed operator.
