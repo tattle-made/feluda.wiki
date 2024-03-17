@@ -179,6 +179,15 @@ $ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 $ sudo docker run --rm image-operator uname -m
 $ sudo docker run --platform linux/arm64 -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static -it image-operator
 ```
+- Use the following settings for running the image via a docker compose file
+```
+container_name:
+  image: <built-arm-image>
+  platform: linux/arm64
+  volumes:
+    - /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static
+```
+
 
 # Postgres benchmarking
 - https://www.postgresql.org/docs/16/pgbench.html
