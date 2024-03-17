@@ -56,12 +56,14 @@ docker exec --user python -it feluda_api /bin/sh
 * After entering the `feluda_api` container, the next step is to install python libraries for the operators you want to see in action. 
 * Each operator has to be <u>installed separately</u>.
 * Let's say you wish to install the `image vec` and `video vec` operator. 
+> [!NOTE]  
+> The `--no-deps` flag is required to prevent auto-update [issues](https://stackoverflow.com/questions/75729749/getting-error-in-require-hashes-mode-all-requirements-must-have-their-versi)
 ```sh
 . ./venv/bin/activate
 cd core/operators
-pip install -r image_vec_rep_resnet_requirements.txt 
-pip install -r vid_vec_rep_resnet_requirements.txt
-pip install -r audio_vec_embedding_requirements.txt
+pip install --require-hashes --no-deps -r image_vec_rep_resnet_requirements.txt 
+pip install --require-hashes --no-deps -r vid_vec_rep_resnet_requirements.txt
+pip install --require-hashes --no-deps -r audio_vec_embedding_requirements.txt
 ```
 * This will install all the required python libraries for each needed operator.
 * To update the packages, see detailed documentation for it [below](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally#updating-pacakges).
