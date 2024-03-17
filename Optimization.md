@@ -177,7 +177,7 @@ $ sudo docker inspect image-operator --format "{{.Config.Env}}"
 ```
 $ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 $ sudo docker run --rm image-operator uname -m
-$ sudo docker run -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static -it image-operator
+$ sudo docker run --platform linux/arm64 -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static -it image-operator
 ```
 
 # Postgres benchmarking
