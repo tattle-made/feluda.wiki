@@ -12,8 +12,11 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
       context: ./src
       dockerfile: worker/vidvec/Dockerfile.video_worker
       target: production
+      args:
+        - "UID=${UID:-1000}"
+        - "GID=${GID:-1000}"
     volumes:
-      - ./src:/app
+      - ./src:/home/python/app/
     env_file: ./src/development.env
     command: tail -f /dev/null
     depends_on:
