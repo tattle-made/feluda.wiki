@@ -149,3 +149,8 @@ python -m worker.audiovec.audio_payload_writer
 ### Manual Dev Testing of RabbitMQ Disconnecting
 Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tattle-made/feluda/wiki/Workers#manual-dev-testing-of-rabbitmq-disconnecting)
 
+# Hash Worker
+1. Modify the `docker-compose.yml` file to include a container for the `worker` and `postgres`.
+
+
+
