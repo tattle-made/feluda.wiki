@@ -151,6 +151,47 @@ Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tatt
 
 # Hash Worker
 1. Modify the `docker-compose.yml` file to include a container for the `worker` and `postgres`.
+```yml
+  worker:
+    container_name: feluda_worker
+    build:
+      context: ./src
+      dockerfile: worker/hash/Dockerfile.hash_worker
+      target: production
+    volumes:
+      - ./src:/app
+    env_file: ./src/development.env
+    command: tail -f /dev/null
+    depends_on:
+      store:
+        condition: service_started
+      queue:
+        condition: service_started
 
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: "tattle"
+      POSTGRES_PASSWORD: "tattle_pw"
+      POSTGRES_DB: "tattle_db"
+    ports:
+      - "5432:5432"
 
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@email.com
+      PGADMIN_DEFAULT_PASSWORD: adminpassword
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    restart: always
+```
 
