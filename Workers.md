@@ -172,8 +172,12 @@ Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tatt
       context: ./src
       dockerfile: worker/hash/Dockerfile.hash_worker
       target: production
+      args:
+        - "UID=${UID:-1000}"
+        - "GID=${GID:-1000}"
     volumes:
-      - ./src:/app
+      - ./src:/home/python/app/
+      - venv:/home/python/app/venv/
     env_file: ./src/development.env
     command: tail -f /dev/null
     depends_on:
@@ -207,5 +211,8 @@ Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tatt
     depends_on:
       - postgres
     restart: always
+
+volumes:
+    venv: {}
 ```
 
