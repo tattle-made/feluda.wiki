@@ -121,9 +121,13 @@ This is a test worker that begins a Rabbit MQ queue, audio operator is ran on th
     build:
       context: ./src
       dockerfile: worker/audiovec/Dockerfile.audio_worker
-      target: debug
+      target: production
+      args:
+        - "UID=${UID:-1000}"
+        - "GID=${GID:-1000}"
     volumes:
-      - ./src:/app
+      - ./src:/home/python/app/
+      - venv:/home/python/app/venv/
     env_file: ./src/development.env
     command: tail -f /dev/null
     depends_on:
@@ -131,6 +135,9 @@ This is a test worker that begins a Rabbit MQ queue, audio operator is ran on th
         condition: service_started
       queue:
         condition: service_started
+
+volumes:
+    venv: {}
 ```
 2. Start the docker container
 ```sh
