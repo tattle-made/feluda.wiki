@@ -4,7 +4,7 @@ A worker is used to deploy operators at scale. All the worker files can be found
 This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on the file and the output vector is stored in `elasticsearch`
 
 ## Getting the worker running
-1. Modify the `docker-compose.yml` file to include a container for the `worker`.
+1. Modify the `docker-compose.yml` file to include a container for the `worker` and add the `venv` volume.
 ```yml
   worker:
     container_name: feluda_worker
@@ -17,6 +17,7 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
         - "GID=${GID:-1000}"
     volumes:
       - ./src:/home/python/app/
+      - venv:/home/python/app/venv/
     env_file: ./src/development.env
     command: tail -f /dev/null
     depends_on:
@@ -24,6 +25,9 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
         condition: service_started
       queue:
         condition: service_started
+
+volumes:
+    venv: {}
 ```
 For a pre-built ARM image, run the following command first and use the following docker compose file settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
 ```
