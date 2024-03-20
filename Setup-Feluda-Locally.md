@@ -32,6 +32,10 @@ ES_TXT_INDEX=txtsearch
 ES_VID_INDEX=vidsearch
 WSGI_HOST=localhost
 WSGI_DEBUG=True
+PG_HOST=postgres
+PG_DB=postgres
+PG_USER=tattle
+PG_PASS=tattle_pw
 ``` 
 
 ## Step 3 - Building the Docker Containers
