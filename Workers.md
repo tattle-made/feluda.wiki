@@ -213,6 +213,6 @@ Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tatt
     restart: always
 
 volumes:
-    venv: {}
+  pgadmin_data:
 ```
 
