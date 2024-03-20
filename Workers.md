@@ -77,7 +77,7 @@ $ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
 2. Start the docker container
 ```sh
-docker-compose up store queue worker
+docker-compose up store queue worker postgres pgadmin
 ```
 3. Exec into the feluda_worker container and install relevant python libraries
 ```sh
