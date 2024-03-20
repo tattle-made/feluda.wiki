@@ -162,12 +162,38 @@ This is a test worker that begins a Rabbit MQ queue, audio operator is ran on th
       queue:
         condition: service_started
 
+  postgres:
+    container_name: postgres
+    image: postgres@sha256:49fd8c13fbd0eb92572df9884ca41882a036beac0f12e520274be85e7e7806e9 # postgres:16.2-alpine3.19
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: "tattle"
+      POSTGRES_PASSWORD: "tattle_pw"
+      POSTGRES_DB: "tattle_db"
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4@sha256:18cd5711fc9a7ed633a5c4b2b1a8f3e969d9262a94b8166c79fe0bba52697788 # dpage/pgadmin4:8.4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@email.com
+      PGADMIN_DEFAULT_PASSWORD: adminpassword
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    restart: always
+
 volumes:
-    venv: {}
+    pgadmin_data: {}
 ```
 2. Start the docker container
 ```sh
-docker-compose up store queue worker
+docker-compose up store queue worker postgres pgadmin
 ```
 3. Exec into the feluda_worker container and install relevant python libraries
 ```sh
