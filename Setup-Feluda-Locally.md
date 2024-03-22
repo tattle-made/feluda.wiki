@@ -121,16 +121,16 @@ python -m unittest tests.test_search_api_as_client
 ```sh
 cd src/
 pip install --upgrade pip-tools
-TMPDIR=<temp_dir> pip-compile --verbose --generate-hashes --emit-index-url --emit-find-links requirements.in
+TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --emit-index-url --emit-find-links requirements.in
 
 # Updating operators
 cd src/core/operators/
-TMPDIR=<temp_dir> pip-compile --verbose --generate-hashes --emit-index-url --emit-find-links <OPERATOR>_requirements.in
+TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --emit-index-url --emit-find-links <OPERATOR>_requirements.in
 
 # Example
 # The link for torch is required since PyPi only hosts the GPU version of torch packages.
-TMPDIR=<temp_dir> pip-compile --verbose --generate-hashes --emit-index-url --emit-find-links --find-links https://download.pytorch.org/whl/torch_stable.html vid_vec_rep_resnet_requirements.in
-TMPDIR=<temp_dir> pip-compile --verbose --generate-hashes --emit-index-url --emit-find-links --find-links https://download.pytorch.org/whl/torch_stable.html audio_vec_embedding_requirements.in
+TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --emit-index-url --emit-find-links --find-links https://download.pytorch.org/whl/torch_stable.html vid_vec_rep_resnet_requirements.in
+TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --emit-index-url --emit-find-links --find-links https://download.pytorch.org/whl/torch_stable.html audio_vec_embedding_requirements.in
 ```
 
 ### Modify generated `requirements.txt` for platform specific torch packages
@@ -193,7 +193,7 @@ torchvision==0.17.0+cpu; platform_machine=='x86_64' \
 ### Updating specific packages in `requirements.txt`
 This is useful to update dependencies e.g. when using `pip-audit`
 ```sh
-TMPDIR=<temp_dir> pip-compile --verbose --generate-hashes --find-links https://download.pytorch.org/whl/torch_stable.html --upgrade-package <package>==<version> --upgrade-package <package>
+TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --find-links https://download.pytorch.org/whl/torch_stable.html --upgrade-package <package>==<version> --upgrade-package <package>
 ```
 
 
