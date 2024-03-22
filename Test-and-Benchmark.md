@@ -72,7 +72,7 @@ nose2 tests
 ```sh
 # build the new docker container
 cd src
-docker build -t testvidvec:1 -f benchmark/vidvec/Dockerfile.vid_vec_rep_resnet . 
+docker build --build-arg UID=1000 --build-arg GID=1000 -t testvidvec:1 -f benchmark/vidvec/Dockerfile.vid_vec_rep_resnet . 
 docker run testvidvec:1
 # now, keep the above running and in a new terminal
 docker exec --user python -it testvidvec:1 /bin/sh
