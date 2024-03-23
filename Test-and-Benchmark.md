@@ -76,9 +76,9 @@ docker build --build-arg UID=1000 --build-arg GID=1000 -t testvidvec:1 -f benchm
 docker run testvidvec:1
 # now, keep the above running and in a new terminal
 docker exec --user python -it testvidvec:1 /bin/sh
-./benchmark.sh
+./benchmark/benchmark-video.sh
 ```
-The `benchmark.sh` file will run different bench-marking tests to assess the throughput of Feluda video operators. 
+The `benchmark-video.sh` file will run different bench-marking tests to assess the throughput of Feluda video operators. 
 
 ### To run an individual benchmark file
 For instance, if you just want to run the `src/benchmark/vidvec/video_vec_operator_time.py` file. That could be done this way:-
