@@ -246,3 +246,23 @@ python -m worker.media.media_payload_writer audio
 
 2. Make sure the config file has the correct structure, refer to the config [dataclass file](https://github.com/tattle-made/feluda/blob/main/src/core/config.py) to know what exact structure it should follow. To know the names of the queue's for respective workers, this comment in the discussion is helpful - https://github.com/tattle-made/DAU/discussions/60#discussioncomment-8856965
 
+3. Start the docker container
+```sh
+docker-compose up
+```
+3. Exec into the feluda_worker container
+```sh
+docker exec --user python -it feluda_worker /bin/sh
+```
+4. Run the worker  
+Make sure you are in the `/app` folder in the docker container. Then run the `worker/hash/hash_worker.py` file using the following command :  
+```sh
+python -m worker.hash.hash_worker
+```
+Keep the worker running and in a new terminal run the `hash_payload_writer` script, that sends payload(containing the media urls) to the worker. This payload writer can send both audio and video files. This media type has be to be a argument of the commnad
+```sh
+# send video files
+python -m worker.hash.hash_payload_writer video
+# send audio files
+python -m worker.hash.hash_payload_writer audio
+```
