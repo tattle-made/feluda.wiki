@@ -266,3 +266,29 @@ python -m worker.hash.hash_payload_writer video
 # send audio files
 python -m worker.hash.hash_payload_writer audio
 ```
+### Input and Output of the Hash Worker
+**Input** - A `json` has to be sent on the queue. The format of json should look like this
+```json
+        payload = {
+            "id": <UUID(could be any id)>,
+            "path": <URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>,
+            "media_type": <MEDIA_TYPE(vidoe/audio)>,
+        }
+```
+
+Take a look at the `worker/hash/hash_payload_writer.py` file to understand the format of the data sent to the worker.
+
+**Output** - The hash worker will store the hash value along with other things, and send that (as a json) to the `report-queue`.
+These are the fields in the json
+```python
+def make_report_indexed(data, status, hash_value=None):
+    report = {}
+    report["indexer_id"] = 1
+    report["post_id"] = data["id"]
+    report["media_type"] = data["media_type"]
+    if hash_value is not None:
+        report["hash_value"] = hash_value
+    report["status"] = status
+    report["status_code"] = 200
+    return json.dumps(report)
+```
