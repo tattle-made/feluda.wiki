@@ -268,12 +268,12 @@ python -m worker.hash.hash_payload_writer audio
 ```
 ### Input and Output of the Hash Worker
 **Input** - A `json` has to be sent on the queue. The format of json should look like this
-```json
-        payload = {
-            "id": <UUID(could be any id)>,
-            "path": <URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>,
-            "media_type": <MEDIA_TYPE(vidoe/audio)>,
-        }
+```
+payload = {
+    "id": <UUID(could be any id)>,
+    "path": <URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>,
+    "media_type": <MEDIA_TYPE(vidoe/audio)>,
+}
 ```
 
 Take a look at the `worker/hash/hash_payload_writer.py` file to understand the format of the data sent to the worker.
