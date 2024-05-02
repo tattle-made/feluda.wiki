@@ -59,79 +59,7 @@ volumes:
     pgadmin_data: {}
 ```
 
-For a pre-built ARM image, run the following command first and use the following docker compose file settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
-```
-$ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-```
-```yml
-  worker:
-    image: <built-arm-image>
-    platform: linux/arm64
-    container_name: feluda_worker
-    volumes:
-      - /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static
-    env_file: ./src/development.env
-    command: tail -f /dev/null
-    depends_on:
-      store:
-        condition: service_started
-      queue:
-        condition: service_started
-```
 </details>
-
-
-
-```yml
-  worker:
-    container_name: feluda_worker
-    build:
-      context: ./src
-      dockerfile: worker/vidvec/Dockerfile.video_worker
-      target: production
-      args:
-        - "UID=${UID:-1000}"
-        - "GID=${GID:-1000}"
-    volumes:
-      - ./src:/home/python/app/
-      - venv:/home/python/app/venv/
-    env_file: ./src/development.env
-    command: tail -f /dev/null
-    depends_on:
-      store:
-        condition: service_started
-      queue:
-        condition: service_started
-
-  postgres:
-    container_name: postgres
-    image: postgres@sha256:49fd8c13fbd0eb92572df9884ca41882a036beac0f12e520274be85e7e7806e9 # postgres:16.2-alpine3.19
-    volumes:
-      - ./data:/var/lib/postgresql/data
-    environment:
-      POSTGRES_USER: "tattle"
-      POSTGRES_PASSWORD: "tattle_pw"
-      POSTGRES_DB: "tattle_db"
-    ports:
-      - "5432:5432"
-
-  pgadmin:
-    container_name: pgadmin
-    image: dpage/pgadmin4@sha256:18cd5711fc9a7ed633a5c4b2b1a8f3e969d9262a94b8166c79fe0bba52697788 # dpage/pgadmin4:8.4
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@email.com
-      PGADMIN_DEFAULT_PASSWORD: adminpassword
-    ports:
-      - "5050:80"
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin
-    depends_on:
-      - postgres
-    restart: always
-
-volumes:
-    pgadmin_data: {}
-```
 
 For a pre-built ARM image, run the following command first and use the following docker compose file settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
 ```
