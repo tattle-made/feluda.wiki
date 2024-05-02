@@ -6,7 +6,7 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
 ## Getting the worker running
 1. Modify the `docker-compose.yml` file.
 <details>
-  <summary>a container for the <code>worker</code>, <code>postgres</code> and add the <code>venv</code> volume. (<i>click to expand</i>)</summary> 
+  <summary>Add container's for the <code>worker</code>, <code>postgres</code> and add the <code>venv</code> volume. (<i>click to expand</i>)</summary> 
 
 ```yml
   worker:
@@ -61,10 +61,15 @@ volumes:
 
 </details>
 
-For a pre-built ARM image, run the following command first and use the following docker compose file settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
+- For a pre-built ARM image, run the following command first and use the following docker compose file settings. Refer [this](https://github.com/tattle-made/feluda/wiki/Optimization#docker-multi-arch-builds)
 ```
 $ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 ```
+   - Modify the `worker` container inside the docker-compose like this
+
+<details>
+    <summary><i>click to expand</i></summary>
+
 ```yml
   worker:
     image: <built-arm-image>
@@ -80,6 +85,8 @@ $ docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
       queue:
         condition: service_started
 ```
+
+</details>
 
 2. Start the docker container
 ```sh
