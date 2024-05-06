@@ -240,7 +240,7 @@ Follow similar steps as the `Video Wokrer` listed [here](https://github.com/tatt
 # Media Worker
 This is a common worker for video and audio both. This worker can be expanded in the future to support multiple media files
 
-1. Modify the `docker-compose.yml` file as described in the [Video Worker](https://github.com/tattle-made/feluda/wiki/Workers#video-worker) section to include a container for the `worker` and add the `venv` volume.
+1. Modify the `docker-compose.yml` file as described in the [Video Worker](https://github.com/tattle-made/feluda/wiki/Workers#video-worker) section to include a container for the `worker` and add the `venv` volume. Make sure you update the `dockerfile` location correctly. 
 
 2. Start the docker container
 ```sh
@@ -264,7 +264,7 @@ python -m worker.media.media_payload_writer audio
 ```
 
 # Hash Worker
-1. Modify the `docker-compose.yml` file as described in the [Video Worker](https://github.com/tattle-made/feluda/wiki/Workers#video-worker) section to include a container for the `worker` and add the `venv` volume.
+1. Modify the `docker-compose.yml` file as described in the [Video Worker](https://github.com/tattle-made/feluda/wiki/Workers#video-worker) section to include a container for the `worker` and add the `venv` volume. Make sure you update the `dockerfile` location correctly.
 
 2. Make sure the config file has the correct structure, refer to the config [dataclass file](https://github.com/tattle-made/feluda/blob/main/src/core/config.py) to know what exact structure it should follow. To know the names of the queue's for respective workers, this comment in the discussion is helpful - https://github.com/tattle-made/DAU/discussions/60#discussioncomment-8856965
 
