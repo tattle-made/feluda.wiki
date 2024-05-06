@@ -6,7 +6,7 @@ This is a test worker that begins a `Rabbit MQ` queue, video operator is ran on 
 ## Getting the worker running
 1. Modify the `docker-compose.yml` file.
 <details>
-  <summary>Add container's for the <code>worker</code>, <code>postgres</code> and add the <code>venv</code> volume. (<i>click to expand</i>)</summary> 
+  <summary>(<i>click to expand</i>) Add container's for the <code>worker</code>, <code>postgres</code> and add the <code>venv</code> volume.</summary> 
 
 ```yml
   worker:
@@ -156,6 +156,10 @@ Now the worker should reconnect to RabbitMQ and start consuming messages where i
 This is a test worker that begins a Rabbit MQ queue, audio operator is ran on the file and the output vector is stored in `elasticsearch`
 ## Getting the worker running
 1. Modify the `docker-compose.yml` file to include a container for the `worker`.
+
+<details>
+  <summary>(<i>click to expand</i>) Add container's for the <code>worker</code>, <code>postgres</code> and add the <code>venv</code> volume.</summary> 
+
 ```yml
   worker:
     container_name: feluda_worker
@@ -206,6 +210,9 @@ This is a test worker that begins a Rabbit MQ queue, audio operator is ran on th
 volumes:
     pgadmin_data: {}
 ```
+
+</details>
+
 2. Start the docker container
 ```sh
 docker-compose up store queue worker postgres pgadmin
