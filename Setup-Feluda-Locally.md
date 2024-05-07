@@ -97,7 +97,7 @@ python -m unittest test_<operator>.py
 # start the server
 python server.py
 # keep the server running and in a new terminal
-python -m unittest tests.test_index_api_as_client
+python -m unittest tests.endpoint.test_index_api_as_client
 ```
 * You can verify that the server is running by opening: http://localhost:7000/
 * This test will store (index) media files into Elasticsearch. Now we run the test to search for these files
@@ -105,7 +105,7 @@ python -m unittest tests.test_index_api_as_client
 # start the server (if not already done)
 python server.py
 # next in a new terminal
-python -m unittest tests.test_search_api_as_client
+python -m unittest tests.endpoint.test_search_api_as_client
 ```
 -------
 #### :computer: Feluda is now successfully running and setup locally for development.
