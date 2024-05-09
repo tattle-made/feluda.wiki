@@ -314,3 +314,22 @@ def make_report_indexed(data, status, hash_value=None):
     report["status_code"] = 200
     return json.dumps(report)
 ```
+
+### DockerHub Image and Tag of the Hash Worker
+The docker image and tag can be found at [tattletech/feluda-operator-hash](https://hub.docker.com/r/tattletech/feluda-operator-hash/tags)
+
+1. For Production, we use the following image and tag
+```sh
+# AMD
+docker pull tattletech/feluda-operator-hash:worker-amd64-v<VERSION_NUMBER>
+# ARM
+docker pull tattletech/feluda-operator-hash:worker-arm64-v<VERSION_NUMBER>
+```
+
+2. For staging, we use the following image and tag
+```sh
+# AMD
+docker pull tattletech/feluda-operator-hash:worker-amd64-latest
+# ARM
+docker pull tattletech/feluda-operator-hash:worker-arm64-latest
+```
