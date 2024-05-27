@@ -277,6 +277,46 @@ payload = {
 
 - Take a look at the `worker/media/media_payload_writer.py` file to understand the format of the data sent to the worker.
 
+**Output** - The media worker will send a general report with the `status`, `id` and `status code` (as a json) to the `report-queue` (please see below for exact queue names).
+- These are the fields in the json
+```json
+def make_report_indexed(data, status, crc_value=None):
+    report = {}
+    report["indexer_id"] = 1
+    report["post_id"] = data["id"]
+    report["media_type"] = data["media_type"]
+    report["crc_value"] = crc_value
+    report["status"] = status
+    report["status_code"] = 200
+    return json.dumps(report)
+```
+1. If the worker successfully process the media item (VIDEO) and indexes it to Elasticsearch, these will be the values of the main json fields. 
+```json
+id - ID send in the index queue payload json
+status - "indexed" <STR>
+status_code - 200
+```
+2. If the media item is a audio file
+```json
+id - ID send in the index queue payload json
+status - "audio_not_supported" <STR>
+status_code - 200
+```
+3. If there is some error in the worker
+```json
+id - ID send in the index queue payload json
+status - "failed" <STR>
+status_code - 400
+```
+
+### Queue Names
+1. The `Index Queue` should be called == `embedding-index-queue`. 
+  - This is the Queue in which the worker will receive the media files.
+2. The `Report Queue` should be called == `embedding-report-queue`.
+  - This is the Queue in which the worker will send reports after processing the media item. 
+
+	
+
 # Hash Worker
 1. Modify the `docker-compose.yml` file as described in the [Video Worker](https://github.com/tattle-made/feluda/wiki/Workers#video-worker) section to include a container for the `worker` and add the `venv` volume. Make sure you update the `dockerfile` location correctly.
 
