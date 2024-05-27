@@ -279,7 +279,7 @@ payload = {
 
 **Output** - The media worker will send a general report with the `status`, `id` and `status code` (as a json) to the `report-queue` (please see below for exact queue names).
 - These are the fields in the json
-```json
+```python
 def make_report_indexed(data, status, crc_value=None):
     report = {}
     report["indexer_id"] = 1
@@ -291,19 +291,19 @@ def make_report_indexed(data, status, crc_value=None):
     return json.dumps(report)
 ```
 1. If the worker successfully process the media item (VIDEO) and indexes it to Elasticsearch, these will be the values of the main json fields. 
-```json
+```
 id - ID send in the index queue payload json
 status - "indexed" <STR>
 status_code - 200
 ```
 2. If the media item is a audio file
-```json
+```
 id - ID send in the index queue payload json
 status - "audio_not_supported" <STR>
 status_code - 200
 ```
 3. If there is some error in the worker
-```json
+```
 id - ID send in the index queue payload json
 status - "failed" <STR>
 status_code - 400
