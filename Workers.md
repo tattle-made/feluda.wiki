@@ -263,6 +263,20 @@ python -m worker.media.media_payload_writer video
 python -m worker.media.media_payload_writer audio
 ```
 
+### Input and Output of the Hash Worker
+**Input** - A `json` has to be sent on the queue. The format of json should look like this
+```
+payload = {
+    "id": <UUID(could be any id)>,
+    "path": <URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>,
+    "media_type": <MEDIA_TYPE(video/audio)>,
+}
+```
+> [!NOTE]  
+> The value of `media_type` key in the payload json should either be `video` or `audio` based on the media type. 
+
+- Take a look at the `worker/media/media_payload_writer.py` file to understand the format of the data sent to the worker.
+
 # Hash Worker
 1. Modify the `docker-compose.yml` file as described in the [Video Worker](https://github.com/tattle-made/feluda/wiki/Workers#video-worker) section to include a container for the `worker` and add the `venv` volume. Make sure you update the `dockerfile` location correctly.
 
