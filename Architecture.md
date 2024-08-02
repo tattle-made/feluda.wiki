@@ -6,9 +6,9 @@
 
 User Code is where you define application specific code that uses the primitives exposed by Feluda. The role of different modules is as follows
 
-1. Endpoint : All exposed features of the search server are to be defined here. This is where you define the API routes and their handlers. 
+1. `Endpoint` : All exposed features of the search server are to be defined here. This is where you define the API routes and their handlers. Endpoint refers to any functionality you want to expose via a REST API. Every endpoint needs to define a Controller, Handler and Model.
 2. [app.py](https://github.com/tattle-made/feluda/blob/main/src/server.py) : This is where you initialize Feluda and the endpoints and link them.
-3. config.yml : This is the configuration file that sets up Feluda with the appropriate parameters.
+3. `config.yml` : This is the configuration file that sets up Feluda with the appropriate parameters.
 
 Feluda Code is where the framework related code is defined. The role of different modules is as follows:
 
