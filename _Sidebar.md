@@ -1,4 +1,6 @@
 # Feluda Wiki
+- [Code of Conduct](https://github.com/tattle-made/feluda/blob/main/CODE_OF_CONDUCT.md)
+- [Good First Issues](https://github.com/tattle-made/feluda/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ## Setup Guides
 - [Setup Feluda Locally](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally)
