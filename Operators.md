@@ -1,4 +1,5 @@
-These are modules that operate on media items and help analyse text, image, video, audio etc. These act as plugin code that are only loaded if specified in the config.yml file.
+These are modules that operate on media items and help analyse text, image, video, audio etc. These act as plugin code that are only loaded if specified in the config.yml file. Operators define ways in which you can manipulate data that your search engine wants to operate on
+
 - This Wiki page lists the description of each operator briefly. 
 - Each Operator has a `unit test` file, `requirements.in` and a `requirements.txt` file that contains. The requirements file stores information on all the packages required to run the operator.  
 
@@ -45,3 +46,31 @@ python -m unittest test_detect_objects.py
 This will initiate the test and first the YOLO models `.pt` file will be downloaded, after the tests runs, you should get an `OK` message in the terminal indicating that the test has run successfully.
 
 The output image will be saved in `sample_data/output` folder, and the resulting image will be titled as `output.png`. This image will have bounding boxes with objects detected and will also show the segmented area.
+
+## Tesseract OCR Operator (detect_text_in_image_tesseract.py)
+For each language support, we need to install separate tesseract operators for each language. Right now the current operator only supports English and Hindi languages. 
+
+For Linux, you can follow these links to understand how and what modules to install for each language.
+- https://tesseract-ocr.github.io/tessdoc/Installation.html
+- https://www.loc.gov/standards/iso639-2/php/code_list.php
+
+To extract text from an image, we pass the image through a tesseract function like this
+
+```
+data = pytesseract.image_to_string(image, lang='eng+hin', config='--psm 6 --oem 1')
+```
+
+Here the config settings help us define some more insight into the image and LSTM blocks for the image extraction engines. 
+
+You can take a look at the operator and the test of the operator for the entire code.
+
+### How to Run the Test
+
+The operator and the test file can be found at `src/core/operators` folder in the codebase. The operator is named `detect_text_in_image_tesseract.py` and the test file is named `test_detect_text_in_image_tesseract.py`
+
+To run the test, simply just run the test file
+```
+python -m unittest test_detect_text_in_image_tesseract.py
+```
+
+The test will check if text was extracted correctly or not, it will fetch an sample image from the `sample_data` folder. You should get an `OK` message in the terminal indicating that the test has run successfully.
