@@ -8,6 +8,7 @@
 
 ## Modules
 - [Workers](https://github.com/tattle-made/feluda/wiki/Workers)
+- [Operators](https://github.com/tattle-made/feluda/wiki/Operators)
 
 ## Other Misc
 - [Release Management](https://github.com/tattle-made/feluda/wiki/Release-Management)
