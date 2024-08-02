@@ -3,3 +3,45 @@ These are modules that operate on media items and help analyse text, image, vide
 - Each Operator has a `unit test` file, `requirements.in` and a `requirements.txt` file that contains. The requirements file stores information on all the packages required to run the operator.  
 
 ## Audio Vector Embeddings (audio_vec_embedding.py)
+Given an audio file, this methods finds a vector of 2048 dimensions using PANNs. PANN is a CNN that is pre-trained on lot of audio files. They have been used for audio tagging and sound event detection. The PANNs have been used to fine-tune several audio pattern recognition tasks, and have outperformed several state-of-the-art systems. 
+
+### Embeddings for vector audio search
+
+Audio embeddings are often generated using spectrograms or other audio signal features. In the context of audio signal processing for machine learning, the process of feature extraction from spectrograms is a crucial step. Spectrograms are visual representations of the frequency content of audio signals over time. The identified features in this context encompass three specific types: 
+- Mel-frequency cepstral coefficients (MFCCs)
+- Chroma features: Chroma features represent the 12 distinct pitch classes of the musical octave and are particularly useful in music-related tasks. 
+- Spectral contrast: Spectral contrast focuses on the perceptual brightness of different frequency bands within an audio signal. 
+
+### How to Run the Test
+The operator and the test file can be found at `src/core/operators` folder in the codebase. The operator is named `audio_vec_embedding.py` and the test file is named `test_audio_vec_embedding.py`
+
+To run the test, simply just run the test file
+```
+python -m unittest test_audio_vec_embedding.py
+``` 
+
+## Object Detection using YOLO (detect_objects.py)
+You only look once (YOLO) is a state-of-the-art, real-time object detection system. It is trained on the COCO dataset.
+
+We use the segment model of YOLO -> YOLOv8 segment - https://docs.ultralytics.com/tasks/segment/#models
+an code example of YOLO object detection
+```
+from ultralytics import YOLO
+model = YOLO('yolov8n-seg.pt')
+result = model.predict('path/to/your/image', save=True, imgsz=1024, conf=0.5, project='sample_data', name='output')
+```
+
+The output image will be saved in `sample_data/output` folder, and the resulting image will be titled as `output.png`. This image will have bounding boxes with objects detected and will also show the segmented area. 
+
+### How to Run the Test
+
+The operator and the test file can be found at `src/core/operators` folder in the codebase. The operator is named `detect_objects.py` and the test file is named `test_detect_objects.py`
+
+To run the test, simply just run the test file
+```
+python -m unittest test_detect_objects.py
+```
+
+This will initiate the test and first the YOLO models `.pt` file will be downloaded, after the tests runs, you should get an `OK` message in the terminal indicating that the test has run successfully.
+
+The output image will be saved in `sample_data/output` folder, and the resulting image will be titled as `output.png`. This image will have bounding boxes with objects detected and will also show the segmented area.
