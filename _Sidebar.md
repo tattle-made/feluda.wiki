@@ -6,5 +6,11 @@
 - [Setup Feluda Locally](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally)
 - [Test and Benchmark](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark)
 
+## Modules
+- [Workers](https://github.com/tattle-made/feluda/wiki/Workers)
+
+## Other Misc
+- [Release Management](https://github.com/tattle-made/feluda/wiki/Release-Management)
+- [Optimization](https://github.com/tattle-made/feluda/wiki/Optimization)
 ## Learning
 - [Architecture](https://github.com/tattle-made/feluda/wiki/Architecture)
