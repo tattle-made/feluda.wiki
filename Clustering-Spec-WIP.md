@@ -1,5 +1,10 @@
 # Overview
+## Goal
+Feluda does a good job of encapsulating Machine Learning and DSP tools. We want to define a spec that researchers can take and implement to integrate with Feluda. This entails describing data formats of the input that they must forward to Feluda and the result they should expect from Feluda.
 
+In the past we have done so for Operators that work on a single file at a time. Though relatively undocumented, we have had some success with standardizing it for all supported media types. Now as we build a new class of Operators that are used to process a collection of files, we should document it with more rigour, to enable use of the clustering features across Tattle projects and also by independent researchers doing similar work. 
+
+## Intended Workflow
 ```mermaid
 sequenceDiagram
     Client->>EmbeddingOperator: file_1
