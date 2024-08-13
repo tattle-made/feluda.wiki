@@ -22,6 +22,8 @@ Client could be a Feluda Worker or any other entity using and orchestrating Felu
 ## Acceptance Criteria 
 - Run using file on disk for experimentation and debugging
 - Run using file on s3 when in cloud
+- Every operator should have a test for the first 2
+- Document the input and output data structure for an operator
 
 ## Questions For Aatman 
 1. lets separate embedding generation and storage from clustering
