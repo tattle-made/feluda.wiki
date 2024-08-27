@@ -43,3 +43,7 @@ operator(embeddings)::
 	return [{label_1: [post_a, post_b, post_c ...]}]
 	and raw_output by a function
 ``` 
+
+## Clustering Worker
+
+- input - will be a json` file which will contain information for all media files. 
