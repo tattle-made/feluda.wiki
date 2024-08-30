@@ -122,8 +122,59 @@ The payload writer send's a `json` to the queue that looks like this
 |------------------|------------------------------|-------------------------------|
 | clustering_media | clustering-media-index-queue | clustering-media-report-queue |
 
+- The `Index Queue` will be the queue where client will send the `JSON` file with media times to be processed. 
+- The `Report Queue` will be the queue where worker (Feluda) will send the clustering results back to the client. 
+
 #### how to create the config?
 - you can take a look at the `config.yml` file from the media worker for what format to follow. The dataclass for this config is defined in this [file](https://github.com/tattle-made/feluda/blob/main/src/core/config.py)
 
+### Step 2, 3, 4, 5 - coding the Worker
+- the first thing to do here is to sort out media items by `media_type` (audio and video). Hence they can be processed differently now
+- Then for each media item, download them using `Media Factory` functions like `VideoFactory` and `AudioFactory` will be used here. 
+- Next, find the embedding's using respective operators for media items (CLAP and CLIP)
+- perform clustering and reduction (t-SNE).
 
-- input - will be a json` file which will contain information for all media files. 
+### Step 6 - sending the results back to Client
+
+- all the results will be sent back to the client in the `Report Queue`.
+- two key results to be send back to the client are results of the cluster's and t-SNE (x,y) co-ordinates for each file. 
+
+so the clustering results should be returned in a json like this (which the operator is already doing)
+```json
+[
+  {
+    "cluster 0": ["file-id-1", "file-id-2", "file-id-5"],
+    "cluster 1": ["file-id-8", "file-id-7", "file-id-4"]
+  }
+]
+```
+and the 2-D coordinates can returned in a `JSON` like this
+```json
+[
+  {
+    "id": "<unique_id_1>",
+    "t-sne-cords": [2, 5]
+  },
+  {
+    "id": "<unique_id_2>",
+    "t-sne-cords": [3, 6]
+  },
+  {
+    "id": "<unique_id_3>",
+    "t-sne-cords": [4, 7]
+  }
+]
+```
+
+#### Both the results JSON can be added to a function that look's something like this
+```python
+def make_report_indexed(clustering_results_json, t_sne_cords_json, status):
+    report = {}
+    report["clustering_results"] = clustering_results_json
+    report["t-sne-cords"] = t_sne_cords_json
+    report["status_code"] = 200
+    report["status"] = status
+    return json.dumps(report)
+```
+
+The output of `make_report_indexed()` will be sent to the `Report Queue`
