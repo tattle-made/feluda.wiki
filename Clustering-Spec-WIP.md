@@ -44,6 +44,10 @@ operator(embeddings)::
 	and raw_output by a function
 ``` 
 
-## Clustering Worker
+# Clustering Worker
+A worker is used to deploy operators at scale. It brings all the other component's of Feluda like Queue, Store etc together.
+
+## Overview of What should happen
+- A worker will first receive all the files from the client. The files received will have some information like `id`, `url`, `media type` for each file.  
 
 - input - will be a json` file which will contain information for all media files. 
