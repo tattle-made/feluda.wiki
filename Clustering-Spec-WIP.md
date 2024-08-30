@@ -59,7 +59,71 @@ A worker is used to deploy operators at scale. It brings all the other component
 
 ## Detailed breakdown of steps with input and output
 
-### Step 1 - sending files to w
+### Step 0 - create a folder and dockerfile for the worker
+You can refer to the `media` worker for folder structure and file contents - [link](https://github.com/tattle-made/feluda/tree/main/src/worker/media)
+- Inside `src/worker`, create a new folder called `clustering_media`. This folder will contain all the code for the worker. 
+- Next is to create a `Dockerfile` so that you can run the worker inside this docker image. You can replicate the Dockerfile of the media worker and change things as per the requirements of the clustering worker. The dockerfile should be named - `Dockerfile.clustering_media_worker`
+  - Key change in the clustering worker `dockerfile` will be installing packages relevant to this worker. Adding [reference](https://github.com/tattle-made/feluda/blob/2b9275a134677a1338dfbd5f7c9fcd9922c7b447/src/worker/media/Dockerfile.media_worker#L34-L38) to operator package's install for media worker. 
+  - install `ffmpeg` as I think that's required for video clustering to work. 
+- create the files for the worker. And add basic skeleton code refercing form the media worker. Files you will create now are the following
+  - `config.yml`
+  - `clustering_media_worker.py`
+  - `clustering_media_paylaod_writer.py`
+
+### Step 1 - sending files to worker using payload writer
+- The payload writer file here is a proxy for a client. This is our way to send media items to the worker for local development.
+- The payload writer will send a media item with some of its information like `id`, `url`, `media_type` in a `Queue`. We use RabbitMQ as a message broker to send and report files to and fro from the worker. 
+
+The payload writer send's a `json` to the queue that looks like this
+```json
+[
+  {
+    "id": "<unique_id>",
+    "path": "https://path/to/cdn/hosted/file",
+    "media_type": "video"
+  }
+]
+```
+
+- BUT, in our case for clustering, the client (payload writer), will send multiple files, as the requirement for clustering is that is needed multiple files. 
+- so here, instead of sending a `path` to single media file, we will send a `JSON` file which contains information about all the media files. This is how our payload should now look
+```json
+[
+  {
+    "path": "https://path/to/cdn/hosted/JSON_file.json",
+  }
+]
+```
+#### and below is how the JSON file should look like
+```json
+[
+  {
+    "id": "<unique_id_1>",
+    "path": "https://path/to/cdn/hosted/file1",
+    "media_type": "video"
+  },
+  {
+    "id": "<unique_id_2>",
+    "path": "https://path/to/cdn/hosted/file2",
+    "media_type": "audio"
+  },
+  {
+    "id": "<unique_id_3>",
+    "path": "https://path/to/cdn/hosted/file3",
+    "media_type": "video"
+  }
+]
+```
+> [!NOTE]  
+> If you hand me a bunch of audio and video files, I can prepare this `JSON` and give it to you. 
+
+#### What should be the Queue's called?
+| Worker           | Index Queue                  | Report Queue (of Index)       |
+|------------------|------------------------------|-------------------------------|
+| clustering_media | clustering-media-index-queue | clustering-media-report-queue |
+
+#### how to create the config?
+- you can take a look at the `config.yml` file from the media worker for what format to follow. The dataclass for this config is defined in this [file](https://github.com/tattle-made/feluda/blob/main/src/core/config.py)
 
 
 - input - will be a json` file which will contain information for all media files. 
