@@ -47,7 +47,19 @@ operator(embeddings)::
 # Clustering Worker
 A worker is used to deploy operators at scale. It brings all the other component's of Feluda like Queue, Store etc together.
 
-## Overview of What should happen
-- A worker will first receive all the files from the client. The files received will have some information like `id`, `url`, `media type` for each file.  
+## Overview of What should happen.
+- A worker will first receive all the files from the client. The files received will have some information like `id`, `url`, `media type` for each file. The input of the worker is documented below
+- Once, the worker receives the file, it will have 2 different workflows to handle audio and video files, and will do the following:
+  - Step 1 - what we will now have is a collection of `dict` for `n` number of videos and audios.
+  - Step 2 - First the media file will be downloaded from the `url`. (using Media Factory functions for audio and video respectively)
+  - Step 3 - Next, the embedding's for that media file will be extracted from the respective embedding operators (CLIP for video and CLAP for audio)  
+  - Step 4 - Clustering operator will be run on the embedding's
+  - Step 5 - t-SNE reduction operator will be run on the embedding's
+  - Step 6 - the output of the clustering and reduction will be sent back to the client. 
+
+## Detailed breakdown of steps with input and output
+
+### Step 1 - sending files to w
+
 
 - input - will be a json` file which will contain information for all media files. 
