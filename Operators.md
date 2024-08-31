@@ -74,3 +74,38 @@ python -m unittest test_detect_text_in_image_tesseract.py
 ```
 
 The test will check if text was extracted correctly or not, it will fetch an sample image from the `sample_data` folder. You should get an `OK` message in the terminal indicating that the test has run successfully.
+
+## Audio Embedding Operator (LAION CLAP Model) (audio_vec_embedding_clap.py)
+
+The **LAION CLAP** (Contrastive Language-Audio Pretraining) model is a sophisticated language-audio model trained using contrastive learning. This approach allows the model to learn a joint representation of audio and text modalities, enabling seamless interaction between the two.
+
+### Architecture Overview:
+- **Audio Encoder**: 
+  - The audio encoding process is handled by a **Hierarchical Token-Semantic Audio Transformer (HTSAT)** model, which is composed of four Swin-Transformer blocks. 
+  - The output of the audio encoder is a 768-dimensional vector, capturing essential audio features.
+
+- **Text Encoder**:
+  - For text encoding, the model employs the **RoBERTa** model, which is widely recognized for its robust natural language processing capabilities.
+
+- **Projection Layers**:
+  - The penultimate layer of the architecture includes two Multi-Layer Perceptron (MLP) layers with ReLU activation. These layers project the audio and text embeddings to a common 512-dimensional space, which serves as the final representation during training.
+
+<!-- ### Training Datasets:
+The LAION CLAP model was trained on a diverse range of datasets, including:
+- **AudioCaps**
+- **Clotho**
+- **LAION-Audio-630K**
+- **AudioSet** (with additional keyword-to-caption augmentation) -->
+#### Audio Data Processing:
+- **Input Specifications**:
+  - Each audio input is 10 seconds long, processed with a hop size of 480 and a window size of 1024.
+  - The Short-Time Fourier Transform (STFT) and mel-spectrograms are computed using 64 mel-bins.
+  - This preprocessing results in an audio input shape of `(T = 1024, F = 64)` before it is passed to the audio encoder.
+
+### How to Run the Test:
+The LAION CLAP operator and test files are located in the `src/core/operators` folder within the codebase. The operator is named `audio_vec_embedding_clap.py`, and the corresponding test file is `test_audio_vec_embedding_clap.py`.
+
+To run the test, use the following command:
+```
+python -m unittest test_audio_vec_embedding_clap.py
+```
