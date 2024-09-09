@@ -109,3 +109,29 @@ To run the test, use the following command:
 ```
 python -m unittest test_audio_vec_embedding_clap.py
 ```
+
+## Video Embedding Operator (CLIP VL Transformer) (vid_vec_rep_clip.py and classify_video_zero_shot.py)
+
+CLIP is a multi-modal vision and language model. CLIP uses a ViT like transformer to get visual features and a causal language model to get the text features. Both the text and visual features are then projected to a latent space with identical dimension ([read more](https://huggingface.co/docs/transformers/en/model_doc/clip)).
+
+This approach allows the model to learn a joint representation of video and text modalities, enabling seamless interaction between the two and unlocking abilities like zero-shot classification.
+
+#### Video Embeddings:
+- I-frames are extracted from each video to find the most important frames.
+- Each frame is neurally encoded using the CLIP's ViT to generate 512 dimension vector embeddings.
+- Each frame's embedding is passed through a pooling layer to make the average video vector embedding.
+
+### Zero-shot Classification:
+Zero-shot classification means classifying the input into labels that the model has never seen before.
+- Frames are extracted as mentioned above and the list of output classes are given. (Ex: dog, cat etc.)
+- Video embeddings are created using the above steps and text embeddings are created out of each of the labels.
+- Similarity score is calculated between the video embeddings and each of the labels to determine the most probable label.
+
+### How to Run the Test:
+The CLIP operators and test files are located in the `src/core/operators` folder within the codebase. The operators are named `vid_vec_rep_clip.py` and `classify_video_zero_shot.py`, and the corresponding test files are `test_vid_vec_rep_clip.py` and `test_classify_video_zero_shot.py`.
+
+To run the test, use the following command:
+```
+python -m unittest test_vid_vec_rep_clip.py
+python -m unittest test_classify_video_zero_shot.py
+```
