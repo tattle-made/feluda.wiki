@@ -388,7 +388,7 @@ docker pull tattletech/feluda-operator-hash:worker-amd64-latest
 docker pull tattletech/feluda-operator-hash:worker-arm64-latest
 ```
 
-# Clustering Worker Documentation
+# Clustering Worker
 
 The Media Clustering Worker processes both audio and video files, performing clustering and dimensionality reduction (using t-SNE) on the extracted embeddings. It integrates several operators, including audio and video embedding operators, clustering operators, and a dimension reduction operator.
 
