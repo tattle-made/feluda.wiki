@@ -135,3 +135,49 @@ To run the test, use the following command:
 python -m unittest test_vid_vec_rep_clip.py
 python -m unittest test_classify_video_zero_shot.py
 ```
+
+## Dimension Reduction Operator (t-SNE) (dimension_reduction.py)
+
+This operator leverages the t-SNE algorithm. The **t-SNE** (t-Distributed Stochastic Neighbor Embedding) model is a popular dimensionality reduction technique primarily used for visualizing high-dimensional data in a lower-dimensional space. 
+
+### Initialization Parameters:
+  - **n_components**: Number of dimensions to reduce the data to. Default is 2, which is common for visualization.
+  - **perplexity**: A parameter influencing the balance between local and global data relationships. Default is 30.
+  - **learning_rate**: Learning rate for the optimization process. Default is 150.
+  - **n_iter**: Number of iterations for the optimization process. Default is 1000.
+  - **random_state**: Seed for random number generation, ensuring reproducibility. Default is 42.
+  - **method**: Algorithm to use for gradient calculation. Default is 'barnes_hut'.
+
+### Data Processing:
+- **Input Specifications**:
+The input should be a list of dictionaries, where each dictionary contains:
+    - `payload` (str or any identifier): An identifier or label associated with the embedding.
+    - `embedding` (list or numpy array): A 1D array representing a high-dimensional embedding.
+   ```
+   [
+    {"payload": "123", "embedding": [1, 2, 3, 4, 5]},
+    {"payload": "124", "embedding": [6, 7, 8, 9, 10]}
+   ]
+   ```
+
+- **Output Specifications**: The output is a list of dictionaries, where each dictionary contains:
+
+    - `payload` (str or any identifier): The same identifier or label as in the input.
+    - `reduced_embedding` (list): A 1D array of reduced dimensions for each embedding.
+
+    ```
+   [
+     {"payload": "123", "reduced_embedding": [0.1, 0.2]},
+     {"payload": "124", "reduced_embedding": [0.3, 0.4]}
+   ]
+   ```
+
+### How to Run the Test:
+The Dimension Reduction operator and test files are located in the `src/core/operators` folder within the codebase. The operator is named `dimension_reduction.py`, and the corresponding test file is `test_dimension_reduction.py`.
+
+To run the test, use the following command:
+```bash
+python -m unittest test_dimension_reduction.py
+```
+### Extensibility:
+The Dimension Reduction operator is designed with an abstract base class, making it extensible for other dimensionality reduction algorithms. Currently, only t-SNE is implemented, but other techniques like PCA (Principal Component Analysis) or UMAP (Uniform Manifold Approximation and Projection) can be added with minimal changes by following the same structure. Simply implement new reduction classes adhering to the `DimensionReduction` interface, which includes `initialize()` and `run()` methods.
