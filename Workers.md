@@ -498,22 +498,22 @@ The Clustering Worker processes the media files, generates embeddings, applies c
 {
   "clustering_results": {
     "audio": {
-      "cluster_0": "[<UUID1>, <UUID2>, ...]",
-      "cluster_1": "[<UUID3>, <UUID4>, ...]"
+      "cluster_0": ["<UUID1>", "<UUID2>", "..."],
+      "cluster_1": ["<UUID3>", "<UUID4>", "..."]
     },
     "video": {
-      "cluster_0": "[<UUID5>, <UUID6>, ...]",
-      "cluster_1": "[<UUID7>, <UUID8>, ...]"
+      "cluster_0": ["<UUID5>", "<UUID6>", "..."],
+      "cluster_1": ["<UUID7>", "<UUID8>", "..."]
     }
   },
   "dim_reduction_results": {
     "audio": [
-      {"payload": "<UUID1>", "reduced_embedding": [x1, y1]},
-      {"payload": <UUID2>, "reduced_embedding": [x2, y2]}
+      {"payload": "<UUID1>", "reduced_embedding": ["x1", "y1"]},
+      {"payload": "<UUID2>", "reduced_embedding": ["x2", "y2"]}
     ],
     "video": [
-      {"payload": <UUID5>, "reduced_embedding": [x5, y5]},
-      {"payload": <UUID6>, "reduced_embedding": [x6, y6]}
+      {"payload": "<UUID5>", "reduced_embedding": ["x5", "y5"]},
+      {"payload": "<UUID6>", "reduced_embedding": ["x6", "y6"]}
     ]
   },
   "status": "indexed",
