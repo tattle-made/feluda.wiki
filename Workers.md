@@ -459,11 +459,11 @@ The worker expects a JSON payload with the following structure:
     "path": "https://path_to_your_media_payload.json",
     "video": {
         "n_clusters": 3,
-        "tsne": True
+        "tsne": true
     },
     "audio": {
         "n_clusters": 3,
-        "tsne": True
+        "tsne": false
     }
 }
 
@@ -484,9 +484,9 @@ The media payload JSON file referenced by the `path` contains an array of media 
 ```json
 [
     {
-        "path": <URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>,
-        "id": <UUID(could be any id),
-        "media_type": <MEDIA_TYPE(video/audio)>
+        "path": "<URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>",
+        "id": "<UUID(could be any id)",
+        "media_type": "<MEDIA_TYPE(video/audio)>"
     }
 ]
 
@@ -498,17 +498,17 @@ The Clustering Worker processes the media files, generates embeddings, applies c
 {
   "clustering_results": {
     "audio": {
-      "cluster_0": [<UUID1>, <UUID2>, ...],
-      "cluster_1": [<UUID3>, <UUID4>, ...]
+      "cluster_0": "[<UUID1>, <UUID2>, ...]",
+      "cluster_1": "[<UUID3>, <UUID4>, ...]"
     },
     "video": {
-      "cluster_0": [<UUID5>, <UUID6>, ...],
-      "cluster_1": [<UUID7>, <UUID8>, ...]
+      "cluster_0": "[<UUID5>, <UUID6>, ...]",
+      "cluster_1": "[<UUID7>, <UUID8>, ...]"
     }
   },
   "dim_reduction_results": {
     "audio": [
-      {"payload": <UUID1>, "reduced_embedding": [x1, y1]},
+      {"payload": "<UUID1>", "reduced_embedding": [x1, y1]},
       {"payload": <UUID2>, "reduced_embedding": [x2, y2]}
     ],
     "video": [
