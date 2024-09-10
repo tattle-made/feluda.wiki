@@ -387,3 +387,144 @@ docker pull tattletech/feluda-operator-hash:worker-amd64-latest
 # ARM
 docker pull tattletech/feluda-operator-hash:worker-arm64-latest
 ```
+
+# Clustering Worker Documentation
+
+The Media Clustering Worker processes both audio and video files, performing clustering and dimensionality reduction (using t-SNE) on the extracted embeddings. It integrates several operators, including audio and video embedding operators, clustering operators, and a dimension reduction operator.
+
+## 1. Modify the `docker-compose.yml` File
+<details>
+  <summary>(click to expand) modify container's for the worker</summary>
+  
+   ``` worker:
+    container_name: feluda_worker
+    build:
+      context: ./src
+      dockerfile: worker/clustering_media/Dockerfile.clustering_media_worker
+      target: production
+      args:
+        - "UID=${UID:-1000}"
+        - "GID=${GID:-1000}"
+    volumes:
+      - ./src:/home/python/app/
+      - venv:/home/python/app/venv/
+    env_file: ./src/development.env
+    command: tail -f /dev/null
+    depends_on:
+      store:
+        condition: service_started
+      queue:
+        condition: service_started
+```
+</details>
+
+## 2. Starting the Worker
+
+To get the clustering worker up and running, follow these steps:
+
+1. **Start Docker Container**  
+Run the following command to spin up the Docker container for the worker:
+   ```sh
+   docker-compose up 
+   ```
+
+2. Execute into the Worker Container
+Once the container is up, execute into the `feluda_worker` container to access the worker environment:
+   ```bash
+   docker exec --user python -it feluda_worker /bin/sh
+   ```
+
+3. **Run the Clustering Worker**  
+Run the clustering worker using the following command:
+   ```bash
+   python -m worker.clustering_media.clustering_media_worker
+   ```
+
+Keep the worker running to process the clustering tasks.
+
+## 3. Sending Payloads to the Worker
+To send media files (audio or video) to the clustering worker, use the payload writer script. This script allows you to send media files for clustering processing.
+
+   ```bash
+   python -m worker.clustering_media.clustering_media_payload_writer 
+   ```
+
+## 4. Input and Output of the Clustering Worker
+
+### **Input**:
+The worker expects a JSON payload with the following structure:
+
+```json
+{
+    "path": "https://path_to_your_media_payload.json",
+    "video": {
+        "n_clusters": 3,
+        "tsne": True
+    },
+    "audio": {
+        "n_clusters": 3,
+        "tsne": True
+    }
+}
+
+```
+- `path`: URL or an aws bucket key to the media payload JSON file. This file contains the details of the media files to be processed.
+- `video`: Configuration for video processing:
+    * `n_clusters`: Number of clusters for video embeddings.
+    * `tsne`: Boolean flag indicating whether to apply t-SNE dimensionality reduction for video embeddings.
+- `audio`: Configuration for audio processing:
+    * `n_clusters`: Number of clusters for audio embeddings.
+    * `tsne`: Boolean flag indicating whether to apply t-SNE dimensionality reduction for audio embeddings.
+
+#### **Media Payload Format**:
+The media payload JSON file referenced by the `path` contains an array of media file objects. Each object includes:
+- `path`: URL or an aws bucket key to the media file (either audio or video).
+- `id`: A unique identifier for the media file.
+- `media_type`: The type of the media, either "audio" or "video".
+```json
+[
+    {
+        "path": <URL_OF_MEDIA_FILE(could be a https url or a aws bucket key)>,
+        "id": <UUID(could be any id),
+        "media_type": <MEDIA_TYPE(video/audio)>
+    }
+]
+
+```
+### **Output**:
+The Clustering Worker processes the media files, generates embeddings, applies clustering, and performs dimension reduction. It then sends the results as a JSON report to a report queue. The report contains the following fields:
+
+```json
+{
+  "clustering_results": {
+    "audio": {
+      "cluster_0": [<UUID1>, <UUID2>, ...],
+      "cluster_1": [<UUID3>, <UUID4>, ...]
+    },
+    "video": {
+      "cluster_0": [<UUID5>, <UUID6>, ...],
+      "cluster_1": [<UUID7>, <UUID8>, ...]
+    }
+  },
+  "dim_reduction_results": {
+    "audio": [
+      {"payload": <UUID1>, "reduced_embedding": [x1, y1]},
+      {"payload": <UUID2>, "reduced_embedding": [x2, y2]}
+    ],
+    "video": [
+      {"payload": <UUID5>, "reduced_embedding": [x5, y5]},
+      {"payload": <UUID6>, "reduced_embedding": [x6, y6]}
+    ]
+  },
+  "status": "indexed",
+  "status_code": 200
+}
+```
+### 5. **Queue Names**
+1. The `Index Queue` should be called == `clustering-media-index-queue`.
+- This is the Queue in which the worker will receive the media files.
+2. The `Report Queue` should be called == `clustering-media-report-queue`.
+- This is the Queue in which the worker will send reports after processing the media item.
+
+> [!NOTE]
+> The current dimension reduction operator uses the t-SNE algorithm and is initialized with `perplexity: 5` due to the limited number of samples available for testing during local development. For production environments, where more data is typically available, it is recommended to adjust the perplexity to a higher value (e.g., 30) to better capture the global structure of the data.
