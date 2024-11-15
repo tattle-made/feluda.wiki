@@ -15,3 +15,4 @@
 - [Optimization](https://github.com/tattle-made/feluda/wiki/Optimization)
 ## Learning
 - [Architecture](https://github.com/tattle-made/feluda/wiki/Architecture)
+- [Notes on Publishing a Python Package](https://github.com/tattle-made/feluda/wiki/Notes-on-Publishing-a-Python-Package)
