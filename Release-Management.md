@@ -52,37 +52,6 @@ Refer:
   - update `pyproject.toml` - add assets new operator to release
 
 # Semantic Versioning
-```mermaid
-flowchart TD
-    A[Start] --> B[Initialize PackageVersionManager]
-    B --> C[Discover Packages]
-    C --> D{For Each Package}
-    
-    D --> E[Get Package Commits]
-    E --> F{Has Commits? Have changes been made to it?}
-    
-    F -->|No| H[Skip Package]
-    F -->|Yes| I[Parse Conventional Commits]
-    
-    I --> J{Determine Highest Priority Bump}
-    J --> |breaking change| K[Major Bump]
-    J --> |feat| L[Minor Bump]
-    J --> |fix/chore/others| M[Patch Bump]
-    
-    K & L & M --> N{Check if Tag Exists}
-    N -->|Tag Exists| H
-    N -->|New Version| O[Update pyproject.toml]
-    
-    O --> P[Create Git Tag]
-    P --> Q[Move to Next Package]
-    H --> Q
-    
-    Q --> |More Packages| D
-    Q --> |Done| R[End]
-    
-    style A fill:#f9f,stroke:#333
-    style R fill:#f9f,stroke:#333
-```
 
 ```mermaid
 flowchart TD
