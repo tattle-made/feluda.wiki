@@ -73,8 +73,8 @@ flowchart TD
     
     K & L & M --> U[Update to New Version Accordingly]
     U --> N{Check if Git Tag Exists}
-    N -->|Tag Exists| H
-    N -->|New Version| O[Update version in pyproject.toml]
+    N -->|Yes| H
+    N -->|No| O[Update version in pyproject.toml]
     
     O --> P[Create Git Tag]
     P --> Q[Move to Next Package]
