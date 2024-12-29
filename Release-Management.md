@@ -71,7 +71,7 @@ flowchart TD
     J --> |feat| L[Minor Bump]
     J --> |fix/chore/others| M[Patch Bump]
     
-    K & L & M --> U[Update Version Accordingly]
+    K & L & M --> U[Update to New Version Accordingly]
     U --> N{Check if Git Tag Exists}
     N -->|Tag Exists| H
     N -->|New Version| O[Update version in pyproject.toml]
