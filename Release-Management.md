@@ -57,8 +57,7 @@ Refer:
 flowchart TD
     classDef blackText fill:#f9f,stroke:#333,color:#000
 
-    A[Start]:::blackText --> B[Initialize PackageVersionManager]
-    B --> C[Discover Packages]
+    A[Start]:::blackText --> C[Discover Packages]
     C --> D{For Each Package}
     
     D --> E[Get Package Commits]
