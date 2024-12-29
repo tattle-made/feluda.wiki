@@ -55,7 +55,9 @@ Refer:
 
 ```mermaid
 flowchart TD
-    A[Start] --> B[Initialize PackageVersionManager]
+    classDef blackText fill:#f9f,stroke:#333,color:#000
+
+    A[Start]:::blackText --> B[Initialize PackageVersionManager]
     B --> C[Discover Packages]
     C --> D{For Each Package}
     
@@ -79,5 +81,5 @@ flowchart TD
     H --> Q
     
     Q --> |More Packages| D
-    Q --> |Done| R[End]
+    Q --> |Done| R[End]:::blackText
 ```
