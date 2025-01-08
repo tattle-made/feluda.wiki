@@ -3,7 +3,7 @@
 This documentation will help you setup an older version of feluda. It covers prerequisites, environment configuration, Docker setup , and steps on how to use `operators`, `store`, `queue` and `feluda class`. Detailed information on [Workers](https://github.com/tattle-made/feluda/wiki/Workers), [Testing](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark), and [Operators](https://github.com/tattle-made/feluda/wiki/Operators) for `v0.0.8` and earlier is available through the embedded hyperlinks.
 
 <details>
-  <summary>click to expand and view the documentation </summary> 
+  <summary>📎 <h3>click to expand and view the documentation</h3> </summary> 
 
 ## Prerequisites
 - Python
@@ -204,6 +204,8 @@ TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --find-
 ```
 
 </details>
+
+---
 
 # 💻 Setup for v0.0.9 and after
 
