@@ -1,3 +1,8 @@
+# Setup for v0.0.8 and before
+
+<details>
+  <summary>click to expand and view the documentation </summary> 
+
 ## Prerequisites
 - Python
 - Docker
@@ -195,6 +200,10 @@ This is useful to update dependencies e.g. when using `pip-audit`
 ```sh
 TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --find-links https://download.pytorch.org/whl/torch_stable.html --upgrade-package <package>==<version> --upgrade-package <package>
 ```
+
+</details>
+
+# Setup for v0.0.9 and after
 
 
 
