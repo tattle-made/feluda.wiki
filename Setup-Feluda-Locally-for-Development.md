@@ -225,7 +225,7 @@ git clone https://github.com/tattle-made/feluda.git
 cd feluda/
 ```
 
-### Step 2 - Installing Feluda Package and Other Development Dependencies
+## Step 2 - Installing Feluda Package and Other Development Dependencies
 1. Create a virtual environment
 `uv` recommendeds that all python packages be installed in a virtual environment. Generally, it is considered a good practice not to modify a Python system installation's environment.
 
@@ -249,6 +249,52 @@ uv pip install ".[dev]"
 pre-commit install
 pre-commit install --hook-type commit-msg
 ```
+This sets up the feluda package, making it ready for development. 
+
+```
+> [!TODO]
+> Talk about use of Feluda config (this will happen only after integration tests are added
+```
+
+## Step 3 - Installing Dependencies for Operator's
+- To use the python packages of the operators install the required dependencies for them.
+- You will need to install the dependencies separately for each operator you wish to use/develop.
+
+Below is an example of installing dependencies for a single operator. Let's say we wish to install dependencies for the `image-vec-rep-resnet` operator. Each operator folder has its own `pyproject.toml` files. (Make sure that virtual environment is actiavted)
+
+```sh
+# first navigate to the operator's directory
+cd operators/image_vec_rep_resnet/
+# install the dependencies
+uv pip install -r pyproject.toml
+```
+### Running the Test for the Operator
+To properly check if the operator has been installed and working properly, you can run the test for the operator.
+```sh
+# first navigate to the operator's directory
+cd operators/image_vec_rep_resnet/
+# run the test
+uv run -m test
+```
+
+## Step 5 - Seeing Feluda in Action
+```
+TODO - once the integration tests are done, document this and also document how to run the notebooks
+``` 
+
+-------
+#### :computer: Feluda and its Operators are now successfully setup locally for development.
+-------
+
+## Updating Dependencies for Feluda and its Operators
+To update the dependencies we have written a custom script that automatically updates each dependency version.
+
+```sh
+# update lock file
+uv lock --upgrade
+# run the script from root
+uv run -m scripts.toml_dependencies_update_script
+``` 
 
 </details>
 
