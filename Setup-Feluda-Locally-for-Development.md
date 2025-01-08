@@ -1,4 +1,4 @@
-# Setup for v0.0.8 and before
+# ⚙ Setup for v0.0.8 and before
 
 <details>
   <summary>click to expand and view the documentation </summary> 
@@ -203,7 +203,7 @@ TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --find-
 
 </details>
 
-# Setup for v0.0.9 and after
+# 💻 Setup for v0.0.9 and after
 
 
 
