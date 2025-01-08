@@ -225,7 +225,30 @@ git clone https://github.com/tattle-made/feluda.git
 cd feluda/
 ```
 
-### Step 2 - 
+### Step 2 - Installing Feluda Package and Other Development Dependencies
+1. Create a virtual environment
+`uv` recommendeds that all python packages be installed in a virtual environment. Generally, it is considered a good practice not to modify a Python system installation's environment.
+
+```sh
+uv venv
+# this will create a .venv folder
+# now activate the virtual environment
+source .venv/bin/activate
+``` 
+
+2. Install `feluda` and other `dev` dependencies
+```sh
+# install core feluda dependencies
+uv pip install .
+# install dev dependencies
+uv pip install ".[dev]"
+```
+
+3. Install `pre-commit` hooks
+```
+pre-commit install
+pre-commit install --hook-type commit-msg
+```
 
 </details>
 
