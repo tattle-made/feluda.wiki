@@ -208,13 +208,24 @@ TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --find-
 ---
 
 # 💻 Setup for v0.0.9 and after
-With the release of Feluda v0.0.9, it is now available as a Python package, and some operators have been separated into standalone Python packages. This update simplifies Feluda's use for developers and researchers. This documentation provides instructions on setting up Feluda for contributing to the python packages.
+With the release of [Feluda v0.0.9](https://github.com/tattle-made/feluda/releases/tag/feluda-0.9.0), it is now available as a Python package, and some operators have been separated into standalone Python packages. This update simplifies Feluda's use for developers and researchers. This documentation provides instructions on setting up Feluda for contributing to the python packages.
 
 <details>
   <summary>📎 <h3>click to expand and view the documentation</h3> </summary> 
 
 ## Step 0 - Prerequisites
+- Python and Git
+- Ensure `uv` is installed - download [uv](https://github.com/astral-sh/uv) by following its [official installation documentation](https://docs.astral.sh/uv/). Feluda uses `uv` to manage and develop the python packages. [(more information on uv)](https://astral.sh/blog/uv) 
 
+## Step 1 - Cloning the Repository
+First step is to clone the repo. You can also [fork](https://github.com/tattle-made/feluda/fork) and clone the repo
+
+```sh
+git clone https://github.com/tattle-made/feluda.git
+cd feluda/
+```
+
+### Step 2 - 
 
 </details>
 
