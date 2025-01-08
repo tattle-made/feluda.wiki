@@ -277,6 +277,8 @@ cd operators/image_vec_rep_resnet/
 uv run -m test
 ```
 
+More information about Operators can be found [here](https://github.com/tattle-made/feluda/wiki/Operators)
+
 ## Step 5 - Seeing Feluda in Action
 ```
 TODO - once the integration tests are done, document this and also document how to run the notebooks
@@ -294,7 +296,7 @@ To update the dependencies we have written a custom script that automatically up
 uv lock --upgrade
 # run the script from root
 uv run -m scripts.toml_dependencies_update_script
-``` 
+```
 
 </details>
 
