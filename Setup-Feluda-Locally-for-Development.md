@@ -208,7 +208,14 @@ TMPDIR=<temp_dir> pip-compile --verbose --allow-unsafe --generate-hashes --find-
 ---
 
 # 💻 Setup for v0.0.9 and after
+With the release of Feluda v0.0.9, it is now available as a Python package, and some operators have been separated into standalone Python packages. This update simplifies Feluda's use for developers and researchers. This documentation provides instructions on setting up Feluda for contributing to the python packages.
+
+<details>
+  <summary>📎 <h3>click to expand and view the documentation</h3> </summary> 
+
+## Step 0 - Prerequisites
 
 
+</details>
 
 
