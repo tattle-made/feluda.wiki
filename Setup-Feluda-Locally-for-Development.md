@@ -289,7 +289,7 @@ TODO - once the integration tests are done, document this and also document how 
 -------
 
 ## Updating Dependencies for Feluda and its Operators
-To update the dependencies we have written a custom script that automatically updates each dependency version.
+To update the dependencies we have written a custom script that automatically updates each dependency version for all python packages.
 
 ```sh
 # update lock file
