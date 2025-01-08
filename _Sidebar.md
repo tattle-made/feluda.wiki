@@ -3,7 +3,7 @@
 - [Good First Issues](https://github.com/tattle-made/feluda/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ## Setup Guides
-- [Setup Feluda Locally](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally)
+- [Setup Feluda Locally for Development](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally-for-Development)
 - [Test and Benchmark](https://github.com/tattle-made/feluda/wiki/Test-and-Benchmark)
 
 ## Modules
