@@ -298,6 +298,16 @@ uv lock --upgrade
 uv run -m scripts.toml_dependencies_update_script
 ```
 
+To upgrade a single package to the latest version, while retaining the locked versions of all other packages:
+```sh
+uv lock --upgrade-package <package>
+# OR
+uv lock --upgrade-package <package>==<version>
+
+# then run the script from root
+uv run -m scripts.toml_dependencies_update_script
+```
+
 </details>
 
 
