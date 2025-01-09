@@ -1,7 +1,7 @@
 With the release of [Feluda v0.0.9](https://github.com/tattle-made/feluda/releases/tag/feluda-0.9.0), it is now available as a Python package, and some operators have been separated into standalone Python packages. This update simplifies Feluda's use for developers and researchers. This documentation provides instructions on setting up Feluda for contributing to the python packages.
 
 > [!IMPORTANT]  
-> If you are looking to setup an older version of Feluda i.e. v0.0.8 and before, follow [this page](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally-for-Development-(v0.0.8-and-before)) for the detailed documentation.
+> If you are looking to setup an older version of Feluda i.e. `v0.0.8` and before, follow [this page](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally-for-Development-(v0.0.8-and-before)) for the detailed documentation.
 
 
 
