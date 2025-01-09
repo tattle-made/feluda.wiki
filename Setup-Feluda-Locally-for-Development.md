@@ -71,11 +71,6 @@ uv run -m test
 
 More information about Operators can be found [here](https://github.com/tattle-made/feluda/wiki/Operators)
 
-## Step 5 - Seeing Feluda in Action
-```
-TODO - once the integration tests are done, document this and also document how to run the notebooks
-``` 
-
 -------
 #### :computer: Feluda and its Operators are now successfully setup locally for development.
 -------
