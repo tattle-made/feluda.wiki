@@ -62,7 +62,23 @@ More information about Operators can be found [here](https://github.com/tattle-m
 -------
 
 ## Step 4 - Running Integration Tests
-This is an optional test, but if you wish to see `feluda` in action and 
+This is an optional test, but if you wish to see `feluda` and its `operators` in action, then an integration test is an ideal way to do that. 
+Below is an example on running the integration test for `feluda` and the `image_vec_rep_resnet` operator
+
+1. Build the `image_vec_rep_resnet` as a binary distribution
+```sh
+uv build --wheel operators/image_vec_rep_resnet/
+```
+This will create a build `.whl` file in the `dist/` folder in root of the codebase.
+
+2. Install the built package
+```
+uv pip install dist/<file_name>.whl
+```   
+3. Run the integration test
+```sh
+
+```
 
 ## Updating Dependencies for Feluda and its Operators
 To update the dependencies we have written a custom script that automatically updates each dependency version for all python packages.
@@ -83,5 +99,3 @@ uv lock --upgrade-package <package>==<version>
 # then run the script from root
 uv run -m scripts.toml_dependencies_update_script
 ```
-
-
