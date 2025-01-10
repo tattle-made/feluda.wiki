@@ -3,8 +3,6 @@ With the release of [Feluda v0.0.9](https://github.com/tattle-made/feluda/releas
 > [!IMPORTANT]  
 > If you are looking to setup an older version of Feluda i.e. `v0.0.8` and before, follow [this page](https://github.com/tattle-made/feluda/wiki/Setup-Feluda-Locally-for-Development-(v0.0.8-and-before)) for the detailed documentation.
 
-
-
 ## Step 0 - Prerequisites
 - Python and Git
 - Ensure `uv` is installed - download [uv](https://github.com/astral-sh/uv) by following its [official installation documentation](https://docs.astral.sh/uv/). Feluda uses `uv` to manage and develop the python packages. [(more information on uv)](https://astral.sh/blog/uv) 
