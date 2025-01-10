@@ -23,8 +23,6 @@ cd feluda/
 
 ```sh
 uv venv
-# this will create a .venv folder
-# now activate the virtual environment
 source .venv/bin/activate
 ``` 
 
@@ -43,11 +41,6 @@ pre-commit install --hook-type commit-msg
 ```
 This sets up the feluda package, making it ready for development. 
 
-```
-> [!TODO]
-> Talk about use of Feluda config (this will happen only after integration tests are added
-```
-
 ## Step 3 - Installing Dependencies for Operator's
 - To use the python packages of the operators install the required dependencies for them.
 - You will need to install the dependencies separately for each operator you wish to use/develop.
@@ -55,18 +48,13 @@ This sets up the feluda package, making it ready for development.
 Below is an example of installing dependencies for a single operator. Let's say we wish to install dependencies for the `image-vec-rep-resnet` operator. Each operator folder has its own `pyproject.toml` files. (Make sure that virtual environment is actiavted)
 
 ```sh
-# first navigate to the operator's directory
-cd operators/image_vec_rep_resnet/
-# install the dependencies
-uv pip install -r pyproject.toml
+uv pip install -r operators/image_vec_rep_resnet/pyproject.toml
 ```
+
 ### Running the Test for the Operator
 To properly check if the operator has been installed and working properly, you can run the test for the operator.
 ```sh
-# first navigate to the operator's directory
-cd operators/image_vec_rep_resnet/
-# run the test
-uv run -m test
+uv run -m unittest operators/image_vec_rep_resnet/test.py
 ```
 
 More information about Operators can be found [here](https://github.com/tattle-made/feluda/wiki/Operators)
@@ -74,6 +62,9 @@ More information about Operators can be found [here](https://github.com/tattle-m
 -------
 #### :computer: Feluda and its Operators are now successfully setup locally for development.
 -------
+
+## Step 4 - Running Integration Tests
+This is an optional test, but if you wish to see `feluda` in action and 
 
 ## Updating Dependencies for Feluda and its Operators
 To update the dependencies we have written a custom script that automatically updates each dependency version for all python packages.
