@@ -77,7 +77,7 @@ uv pip install dist/<file_name>.whl
 ```   
 3. Run the integration test
 ```sh
-
+uv run -m unittest tests/feluda_integration_tests/test_01_feluda_and_image_vec_rep_resnet.py
 ```
 
 ## Updating Dependencies for Feluda and its Operators
