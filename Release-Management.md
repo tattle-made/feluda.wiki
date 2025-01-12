@@ -56,9 +56,10 @@ Refer:
 ```mermaid
 flowchart TD
     classDef blackText fill:#f9f,stroke:#333,color:#000
+    classDef loopNode fill:#f6f,stroke:#333,color:#000
 
     A[Start]:::blackText --> C[Discover Packages]
-    C --> D{For Each Package}
+    C --> D([For Each Package]):::loopNode
     
     D --> E[Get Package Commits]
     E --> F{Has Commits? Have changes been made to it?}
