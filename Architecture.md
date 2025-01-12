@@ -24,6 +24,7 @@ Feluda Code is where the framework related code is defined. The role of differen
 ---
 ### Flowchart of Feluda
 ```mermaid
+%%{init: {"theme": "default", "themeCSS": ".mermaid { background-color: white; }"} }%%
 graph TB
     subgraph "Client Layer"
         API["/api"]:::api
