@@ -22,7 +22,87 @@ Feluda Code is where the framework related code is defined. The role of differen
 > The `Server` component and `app.py` are not in development and the code is outdated. 
 
 ---
-### Flowchart of Feluda
+## Flowchart of Feluda
+### v0.0.9 and later
+```mermaid
+flowchart TB
+    %% Core Engine Section
+    subgraph CoreEngine["Core Engine"]
+        Engine["Main Engine"]:::core
+        Config["Configuration Management"]:::core
+        Logger["Logging System"]:::core
+    end
+
+    %% Media Handling Section
+    subgraph MediaLayer["Media Handling Layer"]
+        MediaModels["Media Models"]:::media
+        MediaFactory["Media Factory"]:::media
+        S3Utils["S3 Integration"]:::media
+    end
+
+    %% Operators Section
+    subgraph OperatorsLayer["Operators Layer"]
+        subgraph ImageOps["Image Processing"]
+            ResNet["Image Vec Rep ResNet"]:::operator
+        end
+        subgraph VideoOps["Video Processing"]
+            CLIP["Video Vec Rep CLIP"]:::operator
+        end
+        subgraph AnalysisOps["Analysis Operators"]
+            Cluster["Cluster Embeddings"]:::operator
+            DimReduce["Dimension Reduction"]:::operator
+        end
+    end
+
+    %% Plugin Architecture
+    PluginBase["Plugin Architecture Base"]:::core
+
+    %% Example Implementations
+    subgraph Examples["Example Implementations"]
+        TsnePlot["TSNE Plot Videos"]:::example
+        ClusterPlot["Cluster Plot Videos"]:::example
+    end
+
+    %% Relationships
+    MediaLayer --> CoreEngine
+    CoreEngine --> OperatorsLayer
+    Config --> MediaFactory
+    Config --> OperatorsLayer
+    PluginBase --> OperatorsLayer
+    OperatorsLayer --> Examples
+    S3Utils --> CoreEngine
+
+    %% Click Events
+    click Engine "https://github.com/tattle-made/feluda/blob/main/feluda/feluda.py"
+    click Config "https://github.com/tattle-made/feluda/blob/main/feluda/config.py"
+    click Logger "https://github.com/tattle-made/feluda/blob/main/feluda/logger.py"
+    click MediaModels "https://github.com/tattle-made/feluda/blob/main/feluda/models/media.py"
+    click MediaFactory "https://github.com/tattle-made/feluda/blob/main/feluda/models/media_factory.py"
+    click S3Utils "https://github.com/tattle-made/feluda/blob/main/feluda/models/s3_utils.py"
+    click ResNet "https://github.com/tattle-made/feluda/blob/main/operators/image_vec_rep_resnet/image_vec_rep_resnet.py"
+    click CLIP "https://github.com/tattle-made/feluda/blob/main/operators/vid_vec_rep_clip/vid_vec_rep_clip.py"
+    click Cluster "https://github.com/tattle-made/feluda/blob/main/operators/cluster_embeddings/cluster_embeddings.py"
+    click DimReduce "https://github.com/tattle-made/feluda/blob/main/operators/dimension_reduction/dimension_reduction.py"
+    click PluginBase "https://github.com/tattle-made/feluda/blob/main/feluda/operator.py"
+    click TsnePlot "https://github.com/tattle-made/feluda/blob/main/examples/01_plot_tsne_videos.ipynb"
+    click ClusterPlot "https://github.com/tattle-made/feluda/blob/main/examples/02_plot_cluster_videos.ipynb"
+
+    %% Styling
+    classDef core fill:#2374ab,stroke:#000,stroke-width:2px,color:white
+    classDef media fill:#57a773,stroke:#000,stroke-width:2px,color:white
+    classDef operator fill:#ff8c42,stroke:#000,stroke-width:2px,color:white
+    classDef example fill:#7d7d7d,stroke:#000,stroke-width:2px,color:white
+
+    %% Legend
+    subgraph Legend
+        CoreLegend["Core Components"]:::core
+        MediaLegend["Media Handling"]:::media
+        OperatorLegend["Operators"]:::operator
+        ExampleLegend["Examples"]:::example
+    end
+```
+
+### v0.0.8 and before
 ```mermaid
 %%{init: {"theme": "default", "themeCSS": ".mermaid { background-color: white; }"} }%%
 graph TB
