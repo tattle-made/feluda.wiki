@@ -26,9 +26,7 @@ source .venv/bin/activate
 
 2. Install `feluda` and other `dev` dependencies
 ```sh
-# install core feluda dependencies
 uv pip install .
-# install dev dependencies
 uv pip install ".[dev]"
 ```
 
