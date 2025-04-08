@@ -61,7 +61,7 @@ More information about Operators can be found [here](https://github.com/tattle-m
 
 ## Step 4 - Running Integration Tests
 This is an optional test, but if you wish to see `feluda` and its `operators` in action, then an integration test is an ideal way to do that. 
-Below is an example on running the integration test for `feluda` and the `image_vec_rep_resnet` operator
+Below is an example on running the integration test for `feluda` and the `image_vec_rep_resnet` operator. All integration tests can be found in [`tests/feluda_integration_tests`](https://github.com/tattle-made/feluda/tree/main/tests/feluda_integration_tests)
 
 1. Build the `image_vec_rep_resnet` as a binary distribution
 ```sh
@@ -76,6 +76,12 @@ uv pip install dist/<file_name>.whl
 3. Run the integration test
 ```sh
 uv run -m unittest tests/feluda_integration_tests/test_01_feluda_and_image_vec_rep_resnet.py
+```
+
+## Running Unit Tests
+All the unit tests can be found in [`tets/feluda_unit_tests`](https://github.com/tattle-made/feluda/tree/main/tests/feluda_unit_tests)
+```sh
+uv run -m unittest discover -s tests/feluda_unit_tests -p 'test_*.py'
 ```
 
 ## Updating Dependencies for Feluda and its Operators
