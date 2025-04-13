@@ -15,6 +15,9 @@ git clone https://github.com/tattle-made/feluda.git
 cd feluda/
 ```
 
+> [!NOTE]  
+> We merge all our code to the `development` branch first, so if you are interested in contributing to `feluda`, please make a copy of the `development` branch and raise a PR against it.
+
 ## Step 2 - Installing Feluda Package and Other Development Dependencies
 1. Create a virtual environment
 `uv` recommendeds that all python packages be installed in a virtual environment. Generally, it is considered a good practice not to modify a Python system installation's environment.
