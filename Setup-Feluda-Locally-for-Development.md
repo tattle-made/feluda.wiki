@@ -82,7 +82,7 @@ uv run -m unittest tests/feluda_integration_tests/test_01_feluda_and_image_vec_r
 ```
 
 ## Running Unit Tests
-All the unit tests can be found in [`tets/feluda_unit_tests`](https://github.com/tattle-made/feluda/tree/main/tests/feluda_unit_tests)
+All the unit tests can be found in [`tests/feluda_unit_tests`](https://github.com/tattle-made/feluda/tree/main/tests/feluda_unit_tests)
 ```sh
 uv run -m unittest discover -s tests/feluda_unit_tests -p 'test_*.py'
 ```
